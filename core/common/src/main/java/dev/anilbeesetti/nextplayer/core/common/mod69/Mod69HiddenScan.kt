@@ -94,6 +94,7 @@ object Mod69HiddenScan {
         val old = runCatching { JSONObject(metaFile.readText()) }.getOrDefault(JSONObject())
         val fresh = JSONObject()
         val out = ArrayList<SafLibrary.Entry>()
+        val extraTypes = Mod69FileTypes.extra(context)
         val started = System.currentTimeMillis()
         var probed = 0
 
@@ -112,7 +113,7 @@ object Mod69HiddenScan {
                     if (dir == root && name == "Android") continue
                     if (name == ".thumbnails" || name == ".trashed" || name == ".69RecycleBin") continue
                     stack.add(c to (hidden || name.startsWith(".")))
-                } else if ((hidden || name.startsWith(".")) && name.substringAfterLast('.', "").lowercase() in VIDEO_EXT) {
+                } else if ((hidden || name.startsWith(".")) && name.substringAfterLast('.', "").lowercase().let { it in VIDEO_EXT || it in extraTypes }) {
                     if (name.startsWith(".trashed-") || name.startsWith(".pending-")) continue
                     val key = c.absolutePath + "|" + c.length() + "|" + c.lastModified()
                     var meta = old.optJSONArray(key)

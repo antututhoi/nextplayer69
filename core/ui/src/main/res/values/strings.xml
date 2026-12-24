@@ -589,4 +589,9 @@
     <string name="mod69_seek_preview_description">Small picture above the seekbar while you drag it</string>
     <string name="mod69_played_time">Played time</string>
     <string name="mod69_type">Type</string>
+    <string name="mod69_status">Status</string>
+    <string name="mod69_not_watched_first">Not watched</string>
+    <string name="mod69_watched_first">Watched</string>
+    <string name="mod69_collections">Smart lists</string>
+    <string name="mod69_quit">Quit app</string>
 </resources>

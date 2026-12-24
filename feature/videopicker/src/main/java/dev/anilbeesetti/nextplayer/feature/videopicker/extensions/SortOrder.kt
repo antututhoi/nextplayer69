@@ -16,6 +16,11 @@ fun Sort.Order.name(sortBy: Sort.By): String {
             Sort.Order.DESCENDING -> R.string.z_a
         }
 
+        Sort.By.STATUS -> when (this) {
+            Sort.Order.ASCENDING -> R.string.mod69_not_watched_first
+            Sort.Order.DESCENDING -> R.string.mod69_watched_first
+        }
+
         Sort.By.LENGTH -> when (this) {
             Sort.Order.ASCENDING -> R.string.shortest
             Sort.Order.DESCENDING -> R.string.longest
