@@ -8,7 +8,7 @@ p='app/build.gradle.kts'; s=open(p).read()
 s=s.replace('include("arm64-v8a")','include("x86_64")').replace('isMinifyEnabled = true','isMinifyEnabled = true')
 open(p,'w').write(s)
 p='app/src/main/AndroidManifest.xml'; s=open(p).read()
-s=s.replace('</application>','<provider android:name=".SlowCloud" android:authorities="slow69.docs" android:exported="false" android:grantUriPermissions="true" />\n    </application>')
+s=s.replace('</application>','<provider android:name=".SlowCloud" android:authorities="slow69.docs" android:exported="false" android:process=":slow" android:grantUriPermissions="true" />\n    </application>')
 open(p,'w').write(s)
 open('app/src/main/java/dev/anilbeesetti/nextplayer/SlowCloud.kt','w').write('''package dev.anilbeesetti.nextplayer
 

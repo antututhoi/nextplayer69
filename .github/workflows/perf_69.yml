@@ -14,7 +14,7 @@ jobs:
           - { v: new, ref: perf69 }
     name: ${{ matrix.v }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 80
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with: { path: tools, persist-credentials: false }
@@ -54,5 +54,5 @@ jobs:
       - name: Details
         if: always()
         run: |
-          for f in out/*1.txt; do echo "== $f"; cut -c1-200 $f | head -40; done
+          for f in out/*[12].txt; do echo "== $f"; cut -c1-200 $f | head -40; done
           for p in out/*.png; do echo "IMG $p"; ffmpeg -loglevel error -y -i $p -vf scale=300:-1 -q:v 8 /tmp/i.jpg && base64 -w0 /tmp/i.jpg; echo; done
