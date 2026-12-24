@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -u
+V=$1; PKG=dev.anilbeesetti.nextplayer.mod69; mkdir -p out
+adb shell mkdir -p /sdcard/Movies/many /sdcard/Movies/cloud
+adb push s/small.mp4 /sdcard/Movies/many/v0000.mp4 >/dev/null
+adb shell 'cd /sdcard/Movies/many; i=1; while [ $i -lt 1500 ]; do cp v0000.mp4 v$(printf %04d $i).mp4; i=$((i+1)); done; ls | wc -l'
+adb shell 'for d in 1 2 3 4 5 6 7 8 9 10; do mkdir -p /sdcard/Movies/f$d; i=0; while [ $i -lt 50 ]; do cp /sdcard/Movies/many/v0000.mp4 /sdcard/Movies/f$d/a$i.mp4; i=$((i+1)); done; done'
+adb push s/big.mp4 /sdcard/Movies/cloud/ >/dev/null; adb push s/big.mkv /sdcard/Movies/cloud/ >/dev/null
+adb shell "content call --method scan_volume --uri content://media --arg external_primary" >/dev/null 2>&1; sleep 20
+adb shell "content query --uri content://media/external/video/media --projection _id" | wc -l
+adb install -r -g apk/*.apk; adb shell appops set $PKG MANAGE_EXTERNAL_STORAGE allow
+adb shell cmd package compile -m speed-profile -f $PKG
+LA=$(adb shell cmd package resolve-activity --brief $PKG | tail -1)
+adb logcat -G 16M
+start() { adb shell am force-stop $PKG; sleep 3; adb logcat -c; adb shell "log -t Perf69 GO; am start -W $*" | grep -E "TotalTime|Error"; }
+for i in 1 2 3 4 5; do start -n $LA; sleep 9; adb logcat -d -v epoch -s Perf69 | grep -E "GO|home" | head -6 > out/$V-home$i.txt
+ [ $i = 5 ] && { adb exec-out screencap -p > out/$V-home.png; }; done
+ID=$(adb shell "content query --uri content://media/external/video/media --projection _id:_data" | grep many/v0700 | sed 's/.*_id=\([0-9]*\),.*/\1/')
+play() { n=$1; shift; for i in 1 2 3; do start "$@"; sleep ${W:-12}; adb logcat -d -v epoch | grep -E "Perf69|Rendered first|FATAL|Player error|AndroidRuntime" | head -60 > out/$V-$n$i.txt; done; adb exec-out screencap -p > out/$V-$n.png; }
+P=$PKG/dev.anilbeesetti.nextplayer.feature.player.PlayerActivity
+W=25 play local -a android.intent.action.VIEW -n $P -d content://media/external/video/media/$ID
+play cloudmp4 -a android.intent.action.VIEW -n $P -d content://slow69.docs/document/big.mp4
+play cloudmkv -a android.intent.action.VIEW -n $P -d content://slow69.docs/document/big.mkv
+python3 - "$V" <<'PY'
+import sys,glob,re,statistics as st
+v=sys.argv[1]
+def t(l): return float(re.search(r'(\d+\.\d+)',l).group(1))
+for k,mark in (('home','home '),('local','Rendered first'),('cloudmp4','Rendered first'),('cloudmkv','Rendered first')):
+    r=[]
+    for f in sorted(glob.glob(f'out/{v}-{k}[0-9].txt')):
+        L=open(f).read().splitlines(); go=[t(l) for l in L if ' GO' in l]
+        m=[t(l) for l in L if mark in l and not ('home 0 0' in l)]
+        r.append(round(m[0]-go[0],2) if go and m else None)
+        if k.startswith('cloud'): r[-1]=(r[-1], sum('cloud open' in l and (not m or t(l)<m[0]) for l in L), sum('cloud jump' in l and (not m or t(l)<m[0]) for l in L))
+    print('RESULT',v,k,r)
+PY
+grep -h "FATAL\|Player error" out/*.txt | head
+exit 0
