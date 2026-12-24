@@ -1,0 +1,176 @@
+start 69-Next Player player dev.anilbeesetti.nextplayer.mod69 1080 2400
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+left the app ( com.google.android.providers.media.module ) - relaunching
+left the app ( com.google.android.apps.nexuslauncher ) - relaunching
+ PAGE settings
+   - 69 mod | Player look, list columns, MX-style options
+   - Appearance | Adjust the app to your liking
+   - Media library | Scan and manage media library
+   - Player | Player appearance, playback controls
+   - Gestures | Configure player touch gestures
+   - Audio | Audio playback options
+   - Subtitle | Subtitle appearance, playback options
+   - General | User data options
+   - About | Version, support, credits
+ opened 69 mod -> ['Player look', 'Play controls at the bottom', 'Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video', 'Button background', 'Colour and see-through amount behind the player buttons', 'See-through']
+   PAGE 69 mod
+     - Play controls at the bottom | Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video
+     - Picture preview while seeking | Small picture above the seekbar while you drag it
+     - Progress line when controls are hidden | A thin bar along the bottom edge
+     - Progress line thickness | The thin line at the bottom while the buttons are hidden | 4.0 | 4 dp
+     - Title bar buttons in one ⋮ menu | Decoder, playlist, audio and subtitles go in a menu so the video title has room. Tap the title to read all of it
+     - 69- Row buttons in a side column | Row 1 and Row 2 go into a column at the side, in the middle of the screen, so you don't have to reach the top
+     - 69- Dark shade behind the buttons | A soft black fade behind the top, bottom and side buttons (like MX Player)
+     - Tools as a side column | A slim column at the screen edge instead of a big panel over the video
+     - Time in the top-left corner | Elapsed / total time while the controls are hidden
+     - Decoder, playlist, audio and subtitles go in a menu so the video title has room. Tap the title to read all of it
+     - Battery and clock in the top-right corner | While the controls are hidden
+     - Swap brightness and volume sides | Volume on the left, brightness on the right
+     - Dead zone at the screen edges | Swipes starting this close to the left/right edge are ignored (avoids the system back gesture) | 0.0 | 0%
+     - Chapter gaps on the seek bar | Off: one smooth bar (chapters are still in the chapter menu)
+     - Snap to chapters while dragging | The seek bar sticks to a chapter start when you get close to it
+     - Hold to fast forward | Press and hold the video to play faster, let go to go back
+     - Press back twice to close the player
+     - Resume only the video I opened | Next videos in the list start from the beginning
+     - Show/hide controls
+     - [switch off] Play/pause
+     - Kids lock | While locked, back does nothing and the lock needs a long press to open
+     - Touch the subtitle to change it | Drag it up / down to move it, pinch it for its size, swipe it right to hear the line again, left for one line more back
+     - Keep the screen on while paused
+     - Smooth switch to background play | The sound comes in softly when you leave the video or come back
+     - Show controls when a video starts
+     - "Continue / Start over" bar | Shows when a video resumes, tap START OVER to play from the beginning
+     - Double-tap the middle to zoom | Double-tap the centre of the video to zoom in 2x, again to go back (sides still seek)
+     - Two fingers change the speed | Slide two fingers up for faster, down for slower (0.05x steps). Pinch still zooms
+     - The sound comes in softly when you leave the video or come back
+     - Fast seeking | Jump to the nearest key frame. Faster, but less exact
+     - Loading circle | Spinner while the video buffers
+     - Suppress error messages | Skip to the next video instead of showing an error
+     - Media buttons | React to headset / Bluetooth buttons
+     - Double-tap the centre of the video to zoom in 2x, again to go back (sides still seek)
+     - Next / previous buttons seek | Headset next/previous jump forward/back by the seek step instead of changing video
+     - Double / triple press → next / previous | Headset button: press once to play/pause, twice for the next video, three times for the previous one
+     - Play button also pauses | For headsets that only send "play": pressing it again pauses
+     - Save
+     - Decoder (HW / SW)
+     - Playlist
+     - Chapters list
+     - Audio track
+     - Subtitle track
+     - Speed
+   cannot find Play controls at the bottom
+   opened Picture preview while seeking -> ['Player look', 'Play controls at the bottom', 'Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video', 'Button background', 'Colour and see-through amount behind the player buttons', 'See-through']
+   opened Progress line when controls are hidden -> ['Player look', 'Play controls at the bottom', 'Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video', 'Button background', 'Colour and see-through amount behind the player buttons', 'See-through']
+   cannot find Progress line thickness
+ opened Appearance -> ['Appearance', 'Dark theme', 'System Default', 'High contrast dark theme', 'Use pure black background for dark theme', 'Dynamic color theme']
+   PAGE Appearance
+     - Dark theme | System Default
+     - High contrast dark theme | Use pure black background for dark theme
+     - Dynamic color theme | Apply colors from system wallpaper to the application theme
+   opened Dark theme -> ['Dark theme', 'System Default', 'Off', 'On', 'Cancel', '11:47']
+   opened High contrast dark theme -> ['Appearance', 'Dark theme', 'System Default', 'High contrast dark theme', 'Use pure black background for dark theme', 'Dynamic color theme']
+   opened Dynamic color theme -> ['Appearance', 'Dark theme', 'System Default', 'High contrast dark theme', 'Use pure black background for dark theme', 'Dynamic color theme']
+ opened Media library -> ['Media library', 'Mark last played media', 'Mark last played media in home and in each folder', 'Mark newly added media as new', '7 days', '7.0']
+   PAGE Media library
+     - Mark last played media | Mark last played media in home and in each folder
+     - Mark newly added media as new | 7 days | 7.0
+     - Manage folders | Select folders to be excluded in the media library
+     - Watch history | Keep a record of videos you watch
+     - Network watch history | Include video played over the network in watch history.
+     - Thumbnail generation | Frame at position
+   opened Mark last played media -> ['Media library', 'Mark last played media', 'Mark last played media in home and in each folder', 'Mark newly added media as new', '7 days', '7.0']
+   opened Mark newly added media as new -> ['Media library', 'Mark last played media', 'Mark last played media in home and in each folder', 'Mark newly added media as new', '14 days', '14.0']
+   opened Manage folders -> ['Excluded folders (0)', 'No folder is excluded. Excluded folders are not shown in the app.', 'Add folder', 'Choose from found folders', 'Navigate up', 'Manage folders']
+     PAGE Media library > Manage folders
+       - Add folder
+       - Choose from found folders
+     opened Add folder -> ['11:48', 'Android System notification:', 'Wifi signal full.', 'Phone three bars.', 'Battery charging, 100 percent.', 'sdk_gphone64_x86_64']
+left the app ( com.google.android.documentsui ) - relaunching
+     skip Choose from found folders
+   opened Watch history -> ['Turn off watch history', 'Turning off watch history will clear your watch history and stop recording videos you watch.', 'Turn off watch history', 'Cancel', '11:49', 'Android System notification:']
+   opened Network watch history -> ['Media library', 'Mark last played media', 'Mark last played media in home and in each folder', 'Mark newly added media as new', '14 days', '14.0']
+   opened Thumbnail generation -> ['Thumbnail generation strategy', 'First frame', 'Use the first frame of the video', 'Frame at position', 'Use frame at specific position in the video', 'Hybrid (smart)']
+     PAGE Media library > Thumbnail generation
+       - First frame | Use the first frame of the video
+       - Frame at position | Use frame at specific position in the video
+       - Hybrid (smart) | Attempts to use the first frame. If it's mostly a solid color, uses a frame from at specific position in the video instead
+       - Frame position | Frame at 33% of the video duration | 33.0 | Reset seek sensitivity
+ opened Player -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '4 seconds', '4.0']
+   PAGE Player
+     - Material You controls | Use material you style controls
+     - Controller timeout | 4 seconds | 4.0 | Reset controller timeout
+     - Resume | Select whether to resume played videos from the point where you stopped
+     - Default playback speed | 1.0 | 1.0 | Reset default playback speed
+     - Autoplay | Automatically play the next video in the current folder
+     - Tunneled playback | Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+     - Picture in Picture Mode | Automatically switch to miniature player when tapping Home Button
+     - Background play | Play in background when tapped on home or screen is locked.
+     - Remember brightness level | Remember brightness level between playback sessions
+     - Remember selections | Remember selections for each file like audio track, subtitle track, etc.
+     - Player screen orientation | Video Orientation
+   opened Material You controls -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '4 seconds', '4.0']
+   opened Controller timeout -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '318 seconds', '318.0']
+   opened Resume -> ['Resume', 'Yes', 'No', 'Cancel', '11:50', 'Android System notification:']
+   opened Default playback speed -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '318 seconds', '318.0']
+   opened Autoplay -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '318 seconds', '318.0']
+   opened Tunneled playback -> ['Interface', 'Material You controls', 'Use material you style controls', 'Controller timeout', '318 seconds', '318.0']
+   opened Picture in Picture Mode -> ['Default playback speed', '2.2', '2.2', 'Reset default playback speed', 'Autoplay', 'Automatically play the next video in the current folder']
+   opened Background play -> ['Playback', 'Resume', 'Select whether to resume played videos from the point where you stopped', 'Default playback speed', '2.2', '2.2']
+   opened Remember brightness level -> ['Playback', 'Resume', 'Select whether to resume played videos from the point where you stopped', 'Default playback speed', '2.2', '2.2']
+   opened Remember selections -> ['Default playback speed', '2.2', '2.2', 'Reset default playback speed', 'Autoplay', 'Automatically play the next video in the current folder']
+   opened Player screen orientation -> ['Player screen orientation', 'Automatic (sensor)', 'Landscape', 'Landscape reverse', 'Landscape (sensor)', 'Portrait']
+ opened Gestures -> ['11:51', 'Android System notification:', 'Wifi signal full.', 'Phone signal full.', 'Battery charging, 100 percent.', 'Gestures']
+   PAGE Gestures
+     - Seek gesture | Swipe horizontally to seek forwards or backwards
+     - Seek gesture sensitivity | 0.50 | 0.5 | Reset seek sensitivity
+     - Brightness gesture | Adjust brightness by swiping vertically
+     - Brightness gesture sensitivity | 0.50 | 0.5 | Reset brightness gesture sensitivity
+     - Volume gesture | Adjust volume by swiping vertically
+     - Volume gesture sensitivity | 0.50 | 0.5 | Reset volume gesture sensitivity
+     - Zoom gesture | Pinch to zoom the video
+     - Pan gesture | Zoom and pan the video
+     - [switch on] Double tap gesture | Select double tap gesture action
+     - Long press gesture | Long press to play at 2.0x speed
+     - Seek increment | 10 seconds | 10.0 | Reset seek increment
+   opened Seek gesture -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Seek gesture sensitivity -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Brightness gesture -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Brightness gesture sensitivity -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Volume gesture -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Volume gesture sensitivity -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Zoom gesture -> ['Gestures', 'Seek gesture', 'Swipe horizontally to seek forwards or backwards', 'Seek gesture sensitivity', '0.50', '0.5']
+   opened Pan gesture -> ['Brightness gesture', 'Adjust brightness by swiping vertically', 'Brightness gesture sensitivity', '0.50', '0.5', 'Reset brightness gesture sensitivity']
+   opened Long press gesture -> ['Long press gesture', '2.0', '2.0', 'Done', 'Cancel', '11:52']
+   opened Seek increment -> ['Brightness gesture', 'Adjust brightness by swiping vertically', 'Brightness gesture sensitivity', '0.50', '0.5', 'Reset brightness gesture sensitivity']
+ opened Audio -> ['Playback', 'Preferred audio language', 'Language of the audio track you want to use by default', 'Require audio focus', 'Pause other players while this player is playing videos, and vice versa.', 'Pause on disconnect']
+   PAGE Audio
+     - Preferred audio language | Language of the audio track you want to use by default
+     - Require audio focus | Pause other players while this player is playing videos, and vice versa.
+     - Pause on disconnect | Pause playback when headset disconnected from the device
+     - System volume panel | Show system volume panel while adjusting volume with headset on
+     - Volume boost | Boost audio volume up to 200%
+   opened Preferred audio language -> ['Preferred audio language', 'None', 'Afrikaans', 'Aghem', 'Akan', 'Albanian']
+   opened Require audio focus -> ['Playback', 'Preferred audio language', 'Language of the audio track you want to use by default', 'Require audio focus', 'Pause other players while this player is playing videos, and vice versa.', 'Pause on disconnect']
+   opened Pause on disconnect -> ['Playback', 'Preferred audio language', 'Language of the audio track you want to use by default', 'Require audio focus', 'Pause other players while this player is playing videos, and vice versa.', 'Pause on disconnect']
+   opened System volume panel -> ['Playback', 'Preferred audio language', 'Language of the audio track you want to use by default', 'Require audio focus', 'Pause other players while this player is playing videos, and vice versa.', 'Pause on disconnect']
+   opened Volume boost -> ['Playback', 'Preferred audio language', 'Language of the audio track you want to use by default', 'Require audio focus', 'Pause other players while this player is playing videos, and vice versa.', 'Pause on disconnect']
+ opened Subtitle -> ['Playback', 'Preferred subtitle language', 'Language of the subtitle track you want to use by default', 'Subtitle text encoding', 'Auto detect', 'Appearance']
+   PAGE Subtitle
+     - Preferred subtitle language | Language of the subtitle track you want to use by default
+     - Subtitle text encoding | Auto detect
+     - System caption style | Click to open system captioning preferences
+     - Subtitle font | Default
+     - Bold subtitle text | Use bold text for subtitle
+     - Subtitle text size | 20 | 20.0 | Reset seek increment
+     - Subtitle background | Enable background to subtitle text
+     - Embedded styles | Apply the embedded styles that are present in subtitle files, such as ASS and so on
+player0 buttons: ['Exit']
+player1 buttons: ['Exit']
+done 83 screenshots 1123 s

@@ -1,0 +1,1985 @@
+## first_run
+No videos found
+69-Next Player
+Search
+Menu
+Settings
+Home
+Playlists
+Network
+More
+11:36
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_p0
+No videos found
+69-Next Player
+Search
+Menu
+Settings
+Home
+Playlists
+Network
+More
+11:36
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon0_Search
+Search videos and folders
+Navigate up
+More features
+Sticker Keyboard
+GIF Keyboard
+Clipboard
+Settings
+Theme settings
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Search
+Back
+Switch input method
+11:36
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon0_Search_item0_Search_videos_and_folders_p0
+Search videos and folders
+Navigate up
+More features
+Sticker Keyboard
+GIF Keyboard
+Clipboard
+Settings
+Theme settings
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Search
+Back
+Switch input method
+11:37
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon0_Search_item0_Search_videos_and_folders_p1
+No results found
+Navigate up
+by
+Clear history
+More features
+too
+see
+TT
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Search
+Back
+Switch input method
+11:37
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon0_Search_item0_Search_videos_and_folders_p2
+No results found
+Navigate up
+by by
+Clear history
+More features
+TT
+too
+see
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Search
+Back
+Switch input method
+11:37
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon1_Menu
+Quick Settings
+Media view mode
+Tree
+Videos
+Folders
+Media Layout
+Grid
+List
+Sort
+Title
+Duration
+Date
+Size
+Location
+Z-A
+A-Z
+Fields
+Folder duration
+Extension
+Path
+Played progress
+Resolution
+Thumbnail
+Done
+Cancel
+11:37
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_icon1_Menu_item2_Grid_p0
+11:37
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Quick Settings
+Media view mode
+Tree
+Videos
+Folders
+Media Layout
+List
+Grid
+Sort
+Title
+Duration
+Date
+Size
+Location
+Z-A
+A-Z
+Fields
+Folder duration
+Extension
+Path
+Played progress
+Resolution
+Thumbnail
+Done
+Cancel
+
+## main_icon1_Menu_item3_Z-A_p0
+Quick Settings
+Media view mode
+Tree
+Videos
+Folders
+Media Layout
+Grid
+List
+Sort
+Title
+Duration
+Date
+Size
+Location
+A-Z
+Z-A
+Fields
+Folder duration
+Extension
+Path
+Played progress
+Resolution
+Thumbnail
+Done
+Cancel
+11:37
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon1_Menu_item5_Folder_duration_p0
+Quick Settings
+Media view mode
+Tree
+Videos
+Folders
+Media Layout
+Grid
+List
+Sort
+Title
+Duration
+Date
+Size
+Location
+Z-A
+A-Z
+Fields
+Folder duration
+Extension
+Path
+Played progress
+Resolution
+Thumbnail
+Done
+Cancel
+11:38
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon1_Menu_item7_Played_progress_p0
+11:38
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Quick Settings
+Media view mode
+Tree
+Videos
+Folders
+Media Layout
+Grid
+List
+Sort
+Title
+Duration
+Date
+Size
+Location
+Z-A
+A-Z
+Fields
+Folder duration
+Extension
+Path
+Played progress
+Resolution
+Thumbnail
+Done
+Cancel
+
+## main_icon2_Settings
+69 mod
+Player look, list columns, MX-style options
+Appearance
+Adjust the app to your liking
+Media library
+Scan and manage media library
+Player
+Player appearance, playback controls
+Gestures
+Configure player touch gestures
+Audio
+Audio playback options
+Subtitle
+Subtitle appearance, playback options
+General
+User data options
+About
+Version, support, credits
+Navigate up
+Settings
+11:38
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item0_69_mod_p0
+Player look
+Play controls at the bottom
+Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video
+Button background
+Colour and see-through amount behind the player buttons
+See-through
+1.0
+100%
+Picture preview while seeking
+Small picture above the seekbar while you drag it
+Progress line when controls are hidden
+A thin bar along the bottom edge
+Progress line colour
+Progress line thickness
+The thin line at the bottom while the buttons are hidden
+4.0
+4 dp
+Navigate up
+69 mod
+11:39
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item0_69_mod_p1
+See-through
+1.0
+100%
+Picture preview while seeking
+Small picture above the seekbar while you drag it
+Progress line when controls are hidden
+A thin bar along the bottom edge
+Progress line colour
+Progress line thickness
+The thin line at the bottom while the buttons are hidden
+4.0
+4 dp
+Title bar buttons in one ⋮ menu
+Decoder, playlist, audio and subtitles go in a menu so the video title has room. Tap the title to read all of it
+69- Row buttons in a side column
+Row 1 and Row 2 go into a column at the side, in the middle of the screen, so you don't have to reach the top
+69- Dark shade behind the buttons
+Navigate up
+69 mod
+11:39
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item0_69_mod_p2
+69- Row buttons in a side column
+Row 1 and Row 2 go into a column at the side, in the middle of the screen, so you don't have to reach the top
+69- Dark shade behind the buttons
+A soft black fade behind the top, bottom and side buttons (like MX Player)
+Tools as a side column
+A slim column at the screen edge instead of a big panel over the video
+Time in the top-left corner
+Elapsed / total time while the controls are hidden
+Battery and clock in the top-right corner
+While the controls are hidden
+Gestures & playback
+Swap brightness and volume sides
+Volume on the left, brightness on the right
+Dead zone at the screen edges
+Swipes starting this close to the left/right edge are ignored (avoids the system back gesture)
+0.0
+0%
+Navigate up
+69 mod
+11:39
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item1_Appearance_p0
+Appearance
+Dark theme
+System Default
+High contrast dark theme
+Use pure black background for dark theme
+Dynamic color theme
+Apply colors from system wallpaper to the application theme
+Navigate up
+11:39
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item2_Media_library_p0
+Media library
+Mark last played media
+Mark last played media in home and in each folder
+Mark newly added media as new
+7 days
+7.0
+Scan
+Manage folders
+Select folders to be excluded in the media library
+History
+Watch history
+Keep a record of videos you watch
+Network watch history
+Include video played over the network in watch history.
+Thumbnail
+Thumbnail generation
+Frame at position
+Navigate up
+11:39
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item3_Player_p0
+Interface
+Material You controls
+Use material you style controls
+Controller timeout
+4 seconds
+4.0
+Reset controller timeout
+Playback
+Resume
+Select whether to resume played videos from the point where you stopped
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Navigate up
+Player
+11:39
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item3_Player_p1
+Playback
+Resume
+Select whether to resume played videos from the point where you stopped
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Automatically switch to miniature player when tapping Home Button
+Background play
+Play in background when tapped on home or screen is locked.
+Remember brightness level
+Remember brightness level between playback sessions
+Remember selections
+Remember selections for each file like audio track, subtitle track, etc.
+Navigate up
+Player
+11:39
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item3_Player_p2
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Automatically switch to miniature player when tapping Home Button
+Background play
+Play in background when tapped on home or screen is locked.
+Remember brightness level
+Remember brightness level between playback sessions
+Remember selections
+Remember selections for each file like audio track, subtitle track, etc.
+Player screen orientation
+Video Orientation
+Navigate up
+Player
+11:39
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item4_Gestures_p0
+11:40
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Gestures
+Seek gesture
+Swipe horizontally to seek forwards or backwards
+Seek gesture sensitivity
+0.50
+0.5
+Reset seek sensitivity
+Brightness gesture
+Adjust brightness by swiping vertically
+Brightness gesture sensitivity
+Reset brightness gesture sensitivity
+Volume gesture
+Adjust volume by swiping vertically
+Volume gesture sensitivity
+Reset volume gesture sensitivity
+Zoom gesture
+Pinch to zoom the video
+Pan gesture
+Zoom and pan the video
+Navigate up
+
+## main_icon2_Settings_item4_Gestures_p1
+11:40
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Brightness gesture
+Adjust brightness by swiping vertically
+Brightness gesture sensitivity
+0.50
+0.5
+Reset brightness gesture sensitivity
+Volume gesture
+Adjust volume by swiping vertically
+Volume gesture sensitivity
+Reset volume gesture sensitivity
+Zoom gesture
+Pinch to zoom the video
+Pan gesture
+Zoom and pan the video
+Double tap gesture
+Select double tap gesture action
+Long press gesture
+Long press to play at 2.0x speed
+Seek increment
+10 seconds
+10.0
+Reset seek increment
+Navigate up
+Gestures
+
+## main_icon2_Settings_item5_Audio_p0
+Playback
+Preferred audio language
+Language of the audio track you want to use by default
+Require audio focus
+Pause other players while this player is playing videos, and vice versa.
+Pause on disconnect
+Pause playback when headset disconnected from the device
+System volume panel
+Show system volume panel while adjusting volume with headset on
+Volume boost
+Boost audio volume up to 200%
+Navigate up
+Audio
+11:40
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item6_Subtitle_p0
+Playback
+Preferred subtitle language
+Language of the subtitle track you want to use by default
+Subtitle text encoding
+Auto detect
+Appearance
+System caption style
+Click to open system captioning preferences
+Subtitle font
+Default
+Bold subtitle text
+Use bold text for subtitle
+Subtitle text size
+20
+20.0
+Reset seek increment
+Subtitle background
+Enable background to subtitle text
+Embedded styles
+Apply the embedded styles that are present in subtitle files, such as ASS and so on
+Navigate up
+Subtitle
+11:40
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item7_General_p0
+User data
+Delete thumbnail cache
+Delete all thumbnails cached in storage. Thumbnails will be generated again when media list is opened
+Reset settings
+Reset all settings to their default state
+Navigate up
+General
+11:41
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_icon2_Settings_item8_About_p0
+App Logo
+69-Next Player
+0.20.0-69.44 (100044)
+by anilbeesetti
+Libraries
+Github
+Donate
+GitHub Sponsors
+Support the developer on GitHub Sponsors
+Ko-fi
+Support the developer on Ko-fi
+PayPal
+Support the developer on PayPal
+UPI
+anilbeesetti10@oksbi
+Navigate up
+About
+11:41
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_bottom_icon0_Playlists
+No playlists yet
+Create a local playlist or add an M3U source to start watching.
+Playlists
+Settings
+Home
+Network
+More
+11:41
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network
+Network Stream
+Enter a network URL:
+http://example.com/example.mp4
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+Home
+Playlists
+More
+11:41
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network_item0_http_example.com_example.mp4_p0
+Network Stream
+Enter a network URL:
+http://example.com/example.mp4
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+More features
+Sticker Keyboard
+GIF Keyboard
+Clipboard
+Theme settings
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Done
+Back
+Switch input method
+11:41
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network_item0_http_example.com_example.mp4_p1
+Network Stream
+Enter a network URL:
+by
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+More features
+too
+see
+MI
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Done
+Back
+Switch input method
+11:41
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network_item0_http_example.com_example.mp4_p2
+Network Stream
+Enter a network URL:
+by by
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+More features
+the
+see
+no
+Voice input
+q
+1
+w
+2
+e
+3
+r
+4
+t
+5
+y
+6
+u
+7
+i
+8
+o
+9
+p
+0
+a
+s
+d
+f
+g
+h
+j
+k
+l
+Shift
+z
+x
+c
+v
+b
+n
+m
+Delete
+Symbol keyboard
+,
+Emoji button
+Space
+.
+Done
+Back
+Switch input method
+11:41
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network_item1_Open_network_stream_p0
+Network Stream
+Enter a network URL:
+http://example.com/example.mp4
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+Home
+Playlists
+More
+11:42
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_bottom_icon1_Network_item1_Open_network_stream_p1
+Network Stream
+Enter a network URL:
+http://example.com/example.mp4
+Open network stream
+No connections yet
+Add an SMB, FTP, SFTP or WebDAV connection to browse and play videos from your network.
+Network
+Settings
+Home
+Playlists
+More
+11:42
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## main_bottom_icon2_More
+11:42
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Vault
+Pick file
+Trash
+Smart lists
+Quit app
+History
+No watch history
+More
+Home
+Playlists
+Network
+
+## main_bottom_icon2_More_item0_Vault_p0
+11:42
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Set vault PIN
+Create a 4-digit PIN to protect your hidden videos
+1
+2
+3
+4
+5
+6
+7
+8
+9
+0
+Navigate up
+
+## main_bottom_icon2_More_item2_Trash_p0
+Trash is empty
+Videos you move to trash will show up here. You can restore them or delete them permanently.
+Navigate up
+Trash
+11:42
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## main_bottom_icon2_More_item3_Smart_lists_p0
+Not watched
+Started
+Newest
+Largest
+No videos found
+Navigate up
+Smart lists
+11:43
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## drawer_p0
+No videos found
+69-Next Player
+Search
+Menu
+Settings
+Home
+Playlists
+Network
+More
+11:43
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_main_p0
+69 mod
+Player look, list columns, MX-style options
+Appearance
+Adjust the app to your liking
+Media library
+Scan and manage media library
+Player
+Player appearance, playback controls
+Gestures
+Configure player touch gestures
+Audio
+Audio playback options
+Subtitle
+Subtitle appearance, playback options
+General
+User data options
+About
+Version, support, credits
+Navigate up
+Settings
+11:43
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p0
+Player look
+Play controls at the bottom
+Play/pause, previous and next sit in the bottom row (MX style) instead of the middle of the video
+Button background
+Colour and see-through amount behind the player buttons
+See-through
+1.0
+100%
+Picture preview while seeking
+Small picture above the seekbar while you drag it
+Progress line when controls are hidden
+A thin bar along the bottom edge
+Progress line colour
+Progress line thickness
+The thin line at the bottom while the buttons are hidden
+4.0
+4 dp
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p1
+Colour and see-through amount behind the player buttons
+See-through
+1.0
+100%
+Picture preview while seeking
+Small picture above the seekbar while you drag it
+Progress line when controls are hidden
+A thin bar along the bottom edge
+Progress line colour
+Progress line thickness
+The thin line at the bottom while the buttons are hidden
+4.0
+4 dp
+Title bar buttons in one ⋮ menu
+Decoder, playlist, audio and subtitles go in a menu so the video title has room. Tap the title to read all of it
+69- Row buttons in a side column
+Row 1 and Row 2 go into a column at the side, in the middle of the screen, so you don't have to reach the top
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p2
+Progress line when controls are hidden
+A thin bar along the bottom edge
+Progress line colour
+Progress line thickness
+The thin line at the bottom while the buttons are hidden
+4.0
+4 dp
+Title bar buttons in one ⋮ menu
+Decoder, playlist, audio and subtitles go in a menu so the video title has room. Tap the title to read all of it
+69- Row buttons in a side column
+Row 1 and Row 2 go into a column at the side, in the middle of the screen, so you don't have to reach the top
+69- Dark shade behind the buttons
+A soft black fade behind the top, bottom and side buttons (like MX Player)
+Tools as a side column
+A slim column at the screen edge instead of a big panel over the video
+Time in the top-left corner
+Elapsed / total time while the controls are hidden
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p3
+Time in the top-left corner
+Elapsed / total time while the controls are hidden
+Battery and clock in the top-right corner
+While the controls are hidden
+Gestures & playback
+Swap brightness and volume sides
+Volume on the left, brightness on the right
+Dead zone at the screen edges
+Swipes starting this close to the left/right edge are ignored (avoids the system back gesture)
+0.0
+0%
+Chapter gaps on the seek bar
+Off: one smooth bar (chapters are still in the chapter menu)
+Snap to chapters while dragging
+The seek bar sticks to a chapter start when you get close to it
+Hold to fast forward
+Press and hold the video to play faster, let go to go back
+Press back twice to close the player
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p4
+Volume on the left, brightness on the right
+Dead zone at the screen edges
+Swipes starting this close to the left/right edge are ignored (avoids the system back gesture)
+0.0
+0%
+Chapter gaps on the seek bar
+Off: one smooth bar (chapters are still in the chapter menu)
+Snap to chapters while dragging
+The seek bar sticks to a chapter start when you get close to it
+Hold to fast forward
+Press and hold the video to play faster, let go to go back
+Press back twice to close the player
+Resume only the video I opened
+Next videos in the list start from the beginning
+Player behaviour
+Single tap on the video
+Show/hide controls
+Play/pause
+Play/pause + show
+Kids lock
+While locked, back does nothing and the lock needs a long press to open
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p5
+Snap to chapters while dragging
+The seek bar sticks to a chapter start when you get close to it
+Hold to fast forward
+Press and hold the video to play faster, let go to go back
+Press back twice to close the player
+Resume only the video I opened
+Next videos in the list start from the beginning
+Player behaviour
+Single tap on the video
+Show/hide controls
+Play/pause
+Play/pause + show
+Kids lock
+While locked, back does nothing and the lock needs a long press to open
+Touch the subtitle to change it
+Drag it up / down to move it, pinch it for its size, swipe it right to hear the line again, left for one line more back
+Keep the screen on while paused
+Smooth switch to background play
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p6
+Resume only the video I opened
+Next videos in the list start from the beginning
+Player behaviour
+Single tap on the video
+Show/hide controls
+Play/pause
+Play/pause + show
+Kids lock
+While locked, back does nothing and the lock needs a long press to open
+Touch the subtitle to change it
+Drag it up / down to move it, pinch it for its size, swipe it right to hear the line again, left for one line more back
+Keep the screen on while paused
+Smooth switch to background play
+The sound comes in softly when you leave the video or come back
+Show controls when a video starts
+"Continue / Start over" bar
+Shows when a video resumes, tap START OVER to play from the beginning
+Double-tap the middle to zoom
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_00_69_mod_p7
+Touch the subtitle to change it
+Drag it up / down to move it, pinch it for its size, swipe it right to hear the line again, left for one line more back
+Keep the screen on while paused
+Smooth switch to background play
+The sound comes in softly when you leave the video or come back
+Show controls when a video starts
+"Continue / Start over" bar
+Shows when a video resumes, tap START OVER to play from the beginning
+Double-tap the middle to zoom
+Double-tap the centre of the video to zoom in 2x, again to go back (sides still seek)
+Two fingers change the speed
+Slide two fingers up for faster, down for slower (0.05x steps). Pinch still zooms
+Fast seeking
+Jump to the nearest key frame. Faster, but less exact
+Loading circle
+Navigate up
+69 mod
+11:44
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_01_Appearance_p0
+Appearance
+Dark theme
+System Default
+High contrast dark theme
+Use pure black background for dark theme
+Dynamic color theme
+Apply colors from system wallpaper to the application theme
+Navigate up
+11:46
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Appearance_00_Dark_theme_dialog
+Dark theme
+System Default
+Off
+On
+Cancel
+11:47
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_02_Media_library_p0
+Media library
+Mark last played media
+Mark last played media in home and in each folder
+Mark newly added media as new
+7 days
+7.0
+Scan
+Manage folders
+Select folders to be excluded in the media library
+History
+Watch history
+Keep a record of videos you watch
+Network watch history
+Include video played over the network in watch history.
+Thumbnail
+Thumbnail generation
+Frame at position
+Navigate up
+11:47
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Media_library_02_Manage_folders_p0
+Excluded folders (0)
+No folder is excluded. Excluded folders are not shown in the app.
+Add folder
+Choose from found folders
+Navigate up
+Manage folders
+11:48
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Media_library_Manage_folders_00_Add_folder_left_app
+11:48
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+sdk_gphone64_x86_64
+Files on sdk_gphone64_x86_64
+List view
+New folder
+Sort by...
+More options
+Can’t use this folder
+To protect your privacy, choose another folder
+CREATE NEW FOLDER
+Alarms
+Android
+Audiobooks
+DCIM
+Documents
+Download
+Movies
+Music
+Notifications
+Pictures
+Podcasts
+Recordings
+Ringtones
+USE THIS FOLDER
+
+## settings_Media_library_03_Watch_history_dialog
+Turn off watch history
+Turning off watch history will clear your watch history and stop recording videos you watch.
+Cancel
+11:49
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Media_library_05_Thumbnail_generation_p0
+Thumbnail generation strategy
+First frame
+Use the first frame of the video
+Frame at position
+Use frame at specific position in the video
+Hybrid (smart)
+Attempts to use the first frame. If it's mostly a solid color, uses a frame from at specific position in the video instead
+Frame position
+Frame at 33% of the video duration
+33.0
+Reset seek sensitivity
+Navigate up
+Thumbnail generation
+11:49
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_03_Player_p0
+Interface
+Material You controls
+Use material you style controls
+Controller timeout
+4 seconds
+4.0
+Reset controller timeout
+Playback
+Resume
+Select whether to resume played videos from the point where you stopped
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Navigate up
+Player
+11:50
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_03_Player_p1
+Playback
+Resume
+Select whether to resume played videos from the point where you stopped
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Automatically switch to miniature player when tapping Home Button
+Background play
+Play in background when tapped on home or screen is locked.
+Remember brightness level
+Remember brightness level between playback sessions
+Remember selections
+Remember selections for each file like audio track, subtitle track, etc.
+Navigate up
+Player
+11:50
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_03_Player_p2
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Automatically switch to miniature player when tapping Home Button
+Background play
+Play in background when tapped on home or screen is locked.
+Remember brightness level
+Remember brightness level between playback sessions
+Remember selections
+Remember selections for each file like audio track, subtitle track, etc.
+Player screen orientation
+Video Orientation
+Navigate up
+Player
+11:50
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_03_Player_p3
+Default playback speed
+1.0
+Reset default playback speed
+Autoplay
+Automatically play the next video in the current folder
+Tunneled playback
+Use tunneled playback when supported by the device and media. May improve Dolby Vision and HDR10+ playback on Android TVs. Applies to new playback sessions.
+Picture in Picture Mode
+Automatically switch to miniature player when tapping Home Button
+Background play
+Play in background when tapped on home or screen is locked.
+Remember brightness level
+Remember brightness level between playback sessions
+Remember selections
+Remember selections for each file like audio track, subtitle track, etc.
+Player screen orientation
+Video Orientation
+Navigate up
+Player
+11:50
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_Player_02_Resume_dialog
+Resume
+Yes
+No
+Cancel
+11:50
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Player_10_Player_screen_orientation_dialog
+Player screen orientation
+Automatic (sensor)
+Landscape
+Landscape reverse
+Landscape (sensor)
+Portrait
+Video Orientation
+Cancel
+11:51
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_04_Gestures_p0
+11:51
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Gestures
+Seek gesture
+Swipe horizontally to seek forwards or backwards
+Seek gesture sensitivity
+0.50
+0.5
+Reset seek sensitivity
+Brightness gesture
+Adjust brightness by swiping vertically
+Brightness gesture sensitivity
+Reset brightness gesture sensitivity
+Volume gesture
+Adjust volume by swiping vertically
+Volume gesture sensitivity
+Reset volume gesture sensitivity
+Zoom gesture
+Pinch to zoom the video
+Pan gesture
+Zoom and pan the video
+Navigate up
+
+## settings_04_Gestures_p1
+11:51
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+0.5
+Brightness gesture
+Adjust brightness by swiping vertically
+Brightness gesture sensitivity
+0.50
+Reset brightness gesture sensitivity
+Volume gesture
+Adjust volume by swiping vertically
+Volume gesture sensitivity
+Reset volume gesture sensitivity
+Zoom gesture
+Pinch to zoom the video
+Pan gesture
+Zoom and pan the video
+Double tap gesture
+Select double tap gesture action
+Long press gesture
+Long press to play at 2.0x speed
+Seek increment
+10 seconds
+10.0
+Reset seek increment
+Navigate up
+Gestures
+
+## settings_04_Gestures_p2
+11:51
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+Brightness gesture
+Adjust brightness by swiping vertically
+Brightness gesture sensitivity
+0.50
+0.5
+Reset brightness gesture sensitivity
+Volume gesture
+Adjust volume by swiping vertically
+Volume gesture sensitivity
+Reset volume gesture sensitivity
+Zoom gesture
+Pinch to zoom the video
+Pan gesture
+Zoom and pan the video
+Double tap gesture
+Select double tap gesture action
+Long press gesture
+Long press to play at 2.0x speed
+Seek increment
+10 seconds
+10.0
+Reset seek increment
+Navigate up
+Gestures
+
+## settings_Gestures_09_Long_press_gesture_dialog
+Long press gesture
+2.0
+Done
+Cancel
+11:52
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## settings_05_Audio_p0
+Playback
+Preferred audio language
+Language of the audio track you want to use by default
+Require audio focus
+Pause other players while this player is playing videos, and vice versa.
+Pause on disconnect
+Pause playback when headset disconnected from the device
+System volume panel
+Show system volume panel while adjusting volume with headset on
+Volume boost
+Boost audio volume up to 200%
+Navigate up
+Audio
+11:53
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_Audio_00_Preferred_audio_language_dialog
+Preferred audio language
+None
+Afrikaans
+Aghem
+Akan
+Albanian
+Amharic
+Arabic
+Armenian
+Assamese
+Asturian
+Asu
+Azerbaijani
+Bafia
+Bambara
+Cancel
+11:53
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## settings_06_Subtitle_p0
+Playback
+Preferred subtitle language
+Language of the subtitle track you want to use by default
+Subtitle text encoding
+Auto detect
+Appearance
+System caption style
+Click to open system captioning preferences
+Subtitle font
+Default
+Bold subtitle text
+Use bold text for subtitle
+Subtitle text size
+20
+20.0
+Reset seek increment
+Subtitle background
+Enable background to subtitle text
+Embedded styles
+Apply the embedded styles that are present in subtitle files, such as ASS and so on
+Navigate up
+Subtitle
+11:54
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player0_playing
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_controls
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_longpress
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_dtap_left
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_dtap_right
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_swipe_right_side
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_swipe_left_side
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player0_swipe_seek
+11:54
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+Error: Can't play video
+Source error
+Exit
+
+## player1_playing
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## player1_controls
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone three bars.
+Battery charging, 100 percent.
+
+## player1_longpress
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player1_dtap_left
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player1_dtap_right
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player1_swipe_right_side
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player1_swipe_left_side
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
+## player1_swipe_seek
+Error: Can't play video
+Source error
+Exit
+11:55
+Android System notification:
+Wifi signal full.
+Phone signal full.
+Battery charging, 100 percent.
+
