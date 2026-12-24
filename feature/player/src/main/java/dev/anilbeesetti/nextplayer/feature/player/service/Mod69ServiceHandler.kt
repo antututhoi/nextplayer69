@@ -226,6 +226,29 @@ class Mod69ServiceHandler(
         handler.post(fade)
     }
 
+    private var fadeTarget = -1f
+    private val fadeStep = object : Runnable {
+        override fun run() {
+            val p = playerProvider()
+            if (p == null || fadeTarget < 0f) return
+            p.volume = (p.volume + fadeTarget / 14f).coerceAtMost(fadeTarget)
+            if (p.volume < fadeTarget) handler.postDelayed(this, 50) else fadeTarget = -1f
+        }
+    }
+
+    private fun fadeIn() {
+        val p = playerProvider() ?: return
+        handler.removeCallbacks(fadeStep)
+        // a fade that is still running already lowered the volume; its goal is the real one
+        if (fadeTarget < 0f) fadeTarget = p.volume
+        if (fadeTarget <= 0f) {
+            fadeTarget = -1f
+            return
+        }
+        p.volume = fadeTarget * 0.15f
+        handler.post(fadeStep)
+    }
+
     private fun clearAb() {
         aMs = -1L
         bMs = -1L
@@ -269,6 +292,9 @@ class Mod69ServiceHandler(
             }
 
             "effects" -> applyEffects(args)
+
+            // 69 mod: sound comes in softly when switching between the player and background play
+            "fade_in" -> fadeIn()
 
             // 69 mod: one exact frame step (normal seeks snap to key frames for speed)
             "frame_step" -> (playerProvider() as? ExoPlayer)?.let { p ->

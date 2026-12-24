@@ -12,6 +12,7 @@ data class Sort(val by: By, val order: Order, val foldersByName: Boolean = false
         RESOLUTION,
         PLAYED,
         TYPE,
+        STATUS,
     }
 
     enum class Order {
@@ -93,6 +94,15 @@ data class Sort(val by: By, val order: Order, val foldersByName: Boolean = false
             By.DATE -> compareBy<Video> { it.dateModified }.then(comparator = videoTitleComparator)
             By.RESOLUTION -> compareBy<Video> { it.width.toLong() * it.height }.then(comparator = videoTitleComparator)
             By.PLAYED -> compareBy<Video> { it.lastPlayedAt?.time ?: 0L }.then(comparator = videoTitleComparator)
+            // not watched, started, finished
+            By.STATUS -> compareBy<Video> {
+                val played = it.playedPercentage
+                when {
+                    played == null && it.lastPlayedAt == null -> 0
+                    played != null && played >= 1f -> 2
+                    else -> 1
+                }
+            }.then(comparator = videoTitleComparator)
             By.TYPE -> compareBy<Video> { it.nameWithExtension.substringAfterLast('.', "").lowercase() }
                 .then(comparator = videoTitleComparator)
         }
@@ -132,7 +142,7 @@ data class Sort(val by: By, val order: Order, val foldersByName: Boolean = false
             By.SIZE -> compareBy<Folder> { it.totalSize }.then(comparator = folderNameComparator)
 
             By.DATE -> compareBy<Folder> { it.dateModified }.then(comparator = folderNameComparator)
-            By.RESOLUTION, By.PLAYED, By.TYPE -> folderNameComparator
+            By.RESOLUTION, By.PLAYED, By.TYPE, By.STATUS -> folderNameComparator
         }
 
         return when (order) {
@@ -149,7 +159,7 @@ data class Sort(val by: By, val order: Order, val foldersByName: Boolean = false
             )
         }
         val comparator = when (by) {
-            By.TITLE, By.LENGTH, By.RESOLUTION, By.PLAYED -> nameComparator
+            By.TITLE, By.LENGTH, By.RESOLUTION, By.PLAYED, By.STATUS -> nameComparator
 
             By.TYPE -> compareBy<NetworkFile> { it.name.substringAfterLast('.', "").lowercase() }
                 .then(comparator = nameComparator)

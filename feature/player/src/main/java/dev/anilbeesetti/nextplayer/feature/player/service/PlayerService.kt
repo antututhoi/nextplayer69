@@ -1521,7 +1521,9 @@ class PlayerService : MediaSessionService() {
     }
 
     private fun restoreDecoderChoices(mediaItem: MediaItem?) {
-        val videoMode = mediaItem?.mediaMetadata?.videoDecoderMode ?: DecoderMode.AUTO
+        val videoMode = mediaItem?.mediaMetadata?.videoDecoderMode
+            // 69 mod: file types you set to start with the software decoder
+            ?: if (mediaItem != null && mod69WantsSoftware(mediaItem)) DecoderMode.FFMPEG else DecoderMode.AUTO
         val audioMode = mediaItem?.mediaMetadata?.audioDecoderMode ?: DecoderMode.AUTO
         decoderRecoveryManager.onUserSelection(
             DecoderTrackType.VIDEO,
@@ -1539,6 +1541,16 @@ class PlayerService : MediaSessionService() {
             DecoderTrackType.AUDIO,
             mode = audioMode,
         )
+    }
+
+    private fun mod69WantsSoftware(mediaItem: MediaItem): Boolean {
+        val types = playerPreferences.mod69SoftwareTypes.lowercase().split(' ', ',', ';').filter { it.isNotBlank() }
+        if (types.isEmpty()) return false
+        val names = listOf(
+            mediaItem.mediaMetadata.title?.toString().orEmpty(),
+            Uri.decode(mediaItem.mediaId.substringBefore('?')),
+        )
+        return types.any { type -> names.any { it.lowercase().endsWith(".${type.removePrefix(".")}") } }
     }
 
     private fun DefaultTrackSelector.unmappedTrackCount(trackType: Int): Int {

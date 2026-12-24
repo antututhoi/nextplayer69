@@ -43,6 +43,7 @@ fun PlayerGestures(
     // 69: MX-style gestures
     mod69DoubleTapZoom: Boolean = false,
     mod69TwoFingerSpeed: Boolean = false,
+    mod69SubtitleModifier: Modifier = Modifier,
 ) {
     // Keep the system's swipe-to-reveal areas reserved even while the bars are hidden.
     val gestureInsets = WindowInsets.systemGestures.union(WindowInsets.systemBarsIgnoringVisibility)
@@ -52,6 +53,7 @@ fun PlayerGestures(
         Box(
             modifier = modifier
                 .fillMaxSize()
+                .then(mod69SubtitleModifier)
                 .pointerInput(pictureInPictureState.isInPictureInPictureMode) {
                     if (pictureInPictureState.isInPictureInPictureMode) return@pointerInput
 

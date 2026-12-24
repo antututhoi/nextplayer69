@@ -395,6 +395,35 @@ private fun Mod69PreferencesContent(
                     onClick = { player { it.copy(mod69KidsLock = !it.mod69KidsLock) } },
                     isFirstItem = true,
                 )
+                if (p.mod69KidsLock) {
+                    PreferenceSwitch(
+                        title = "Stars for kids",
+                        description = "While locked, touching the video makes stars and dots",
+                        icon = NextIcons.Lock,
+                        isChecked = p.mod69KidsEffects,
+                        onClick = { player { it.copy(mod69KidsEffects = !it.mod69KidsEffects) } },
+                    )
+                }
+                PreferenceSwitch(
+                    title = "Touch the subtitle to change it",
+                    description = "Drag it up / down to move it, pinch it for its size, swipe it right to hear the line again, left for one line more back",
+                    icon = NextIcons.Subtitle,
+                    isChecked = p.mod69SubtitleGestures,
+                    onClick = { player { it.copy(mod69SubtitleGestures = !it.mod69SubtitleGestures) } },
+                )
+                PreferenceSwitch(
+                    title = "Keep the screen on while paused",
+                    icon = NextIcons.Brightness,
+                    isChecked = p.mod69KeepScreenOn,
+                    onClick = { player { it.copy(mod69KeepScreenOn = !it.mod69KeepScreenOn) } },
+                )
+                PreferenceSwitch(
+                    title = "Smooth switch to background play",
+                    description = "The sound comes in softly when you leave the video or come back",
+                    icon = NextIcons.Audio,
+                    isChecked = p.mod69SmoothSwitch,
+                    onClick = { player { it.copy(mod69SmoothSwitch = !it.mod69SmoothSwitch) } },
+                )
                 PreferenceSwitch(
                     title = "Show controls when a video starts",
                     icon = NextIcons.Player,
@@ -472,6 +501,48 @@ private fun Mod69PreferencesContent(
                     onClick = { player { it.copy(mod69PlayToggles = !it.mod69PlayToggles) } },
                     isLastItem = true,
                 )
+                SectionSurface {
+                    Text("File types for the software decoder", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "For types your phone plays badly, for example: avi wmv flv",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    var types by remember(p.mod69SoftwareTypes) { mutableStateOf(p.mod69SoftwareTypes) }
+                    androidx.compose.material3.OutlinedTextField(
+                        value = types,
+                        onValueChange = { types = it },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        trailingIcon = {
+                            androidx.compose.material3.TextButton(
+                                onClick = { player { it.copy(mod69SoftwareTypes = types.trim()) } },
+                            ) { Text("Save") }
+                        },
+                    )
+                }
+                SectionSurface {
+                    Text("Extra file types in the list", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        "Shown from cloud and hidden folders, for example: iso dat. Rescan the folder afterwards",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    val fileTypes = dev.anilbeesetti.nextplayer.core.common.mod69.Mod69FileTypes
+                    val typesContext = LocalContext.current
+                    var extra by remember { mutableStateOf(fileTypes.extra(typesContext).joinToString(" ")) }
+                    androidx.compose.material3.OutlinedTextField(
+                        value = extra,
+                        onValueChange = { extra = it },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                        trailingIcon = {
+                            androidx.compose.material3.TextButton(
+                                onClick = { fileTypes.setExtra(typesContext, extra) },
+                            ) { Text("Save") }
+                        },
+                    )
+                }
                 SectionSurface {
                     Text("HTTP User-Agent", style = MaterialTheme.typography.titleMedium)
                     Text("For network links. Leave empty for the default", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)

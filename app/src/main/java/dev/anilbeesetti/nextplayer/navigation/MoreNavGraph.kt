@@ -5,8 +5,10 @@ import androidx.core.net.toUri
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import dev.anilbeesetti.nextplayer.feature.more.navigation.collectionsEntry
 import dev.anilbeesetti.nextplayer.feature.more.navigation.historyEntry
 import dev.anilbeesetti.nextplayer.feature.more.navigation.moreEntry
+import dev.anilbeesetti.nextplayer.feature.more.navigation.navigateToCollections
 import dev.anilbeesetti.nextplayer.feature.more.navigation.navigateToHistory
 import dev.anilbeesetti.nextplayer.feature.more.navigation.navigateToTrash
 import dev.anilbeesetti.nextplayer.feature.more.navigation.trashEntry
@@ -21,6 +23,14 @@ fun EntryProviderScope<NavKey>.moreNavGraph(context: Context, backStack: NavBack
         onSettingsClick = backStack::navigateToSettings,
         onTrashClick = backStack::navigateToTrash,
         onVaultClick = backStack::navigateToVault,
+        onCollectionsClick = backStack::navigateToCollections,
+    )
+
+    collectionsEntry(
+        onNavigateUp = { backStack.removeLastIfNotRoot() },
+        onPlayVideo = { uri, list ->
+            context.startPlayback(uris = list.map { it.toUri() }, startUri = uri.toUri())
+        },
     )
 
     historyEntry(

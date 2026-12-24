@@ -96,6 +96,12 @@ data class PlayerPreferences(
     // 69: MX-style gestures
     /** Double-tap the middle of the screen zooms in / back out. */
     val mod69DoubleTapZoom: Boolean = false,
+    val mod69SubtitleGestures: Boolean = true,
+    val mod69KidsEffects: Boolean = false,
+    val mod69KeepScreenOn: Boolean = false,
+    val mod69SmoothSwitch: Boolean = true,
+    /** File types that start with the software decoder ("avi wmv"). */
+    val mod69SoftwareTypes: String = "",
     /** Two fingers up / down change the playback speed. */
     val mod69TwoFingerSpeed: Boolean = false,
     /** 69 mod: HW+ = hardware decoder tuned for quick start and seeking (like MX Player HW+). */

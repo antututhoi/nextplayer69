@@ -162,8 +162,33 @@ internal fun MoreScreenContent(state: MoreUiState, onAction: (MoreAction) -> Uni
                             Spacer(modifier = Modifier.size(8.dp))
                             Text(text = stringResource(R.string.trash))
                         }
-                        Spacer(modifier = Modifier.weight(weight = 1f))
                     }
+                    FilledTonalButton(
+                        modifier = Modifier.weight(weight = 1f).tvFocusRing(),
+                        onClick = { onAction(MoreAction.OpenCollections) },
+                    ) {
+                        Icon(
+                            imageVector = NextIcons.Video,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.size(8.dp))
+                        Text(text = stringResource(R.string.mod69_collections))
+                    }
+                    val context = LocalContext.current
+                    FilledTonalButton(
+                        modifier = Modifier.weight(weight = 1f).tvFocusRing(),
+                        onClick = { context.mod69Quit() },
+                    ) {
+                        Icon(
+                            imageVector = NextIcons.Close,
+                            contentDescription = null,
+                            modifier = Modifier.size(20.dp),
+                        )
+                        Spacer(modifier = Modifier.size(8.dp))
+                        Text(text = stringResource(R.string.mod69_quit))
+                    }
+                    Spacer(modifier = Modifier.weight(weight = 1f))
                 }
                 HistorySection(
                     history = state.history,
@@ -174,6 +199,14 @@ internal fun MoreScreenContent(state: MoreUiState, onAction: (MoreAction) -> Uni
             }
         }
     }
+}
+
+/** 69 mod: closes everything, also a video playing in the background (MX "Quit"). */
+private fun android.content.Context.mod69Quit() {
+    stopService(
+        android.content.Intent(this, dev.anilbeesetti.nextplayer.feature.player.service.PlayerService::class.java),
+    )
+    getSystemService(android.app.ActivityManager::class.java).appTasks.forEach { it.finishAndRemoveTask() }
 }
 
 @Composable

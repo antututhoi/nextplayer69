@@ -508,6 +508,7 @@ object SafLibrary {
             DocumentsContract.Document.COLUMN_SIZE,
             DocumentsContract.Document.COLUMN_LAST_MODIFIED,
         )
+        val extraTypes = Mod69FileTypes.extra(context)
         val dirs = mutableListOf<Pair<String, String>>()
         val files = mutableListOf<Entry>()
         var hasNoMedia = false
@@ -531,7 +532,7 @@ object SafLibrary {
                         subsOut["$virtualDir/$name"] = DocumentsContract.buildDocumentUriUsingTree(tree, id).toString()
                         continue
                     }
-                    if (!mime.startsWith("video/") && ext !in VIDEO_EXT) continue
+                    if (!mime.startsWith("video/") && ext !in VIDEO_EXT && ext !in extraTypes) continue
                     val uri = DocumentsContract.buildDocumentUriUsingTree(tree, id).toString()
                     val size = if (c.isNull(3)) 0L else c.getLong(3)
                     val modified = if (c.isNull(4)) 0L else c.getLong(4)

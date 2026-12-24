@@ -21,6 +21,8 @@ import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import dev.anilbeesetti.nextplayer.core.ui.R
 import dev.anilbeesetti.nextplayer.core.ui.theme.NextPlayerTheme
+import dev.anilbeesetti.nextplayer.feature.player.mod69.Mod69TouchEffects
+import dev.anilbeesetti.nextplayer.feature.player.mod69.mod69SubtitleGestures
 import dev.anilbeesetti.nextplayer.feature.player.state.ControlsVisibilityState
 import dev.anilbeesetti.nextplayer.feature.player.state.PlayerOrientationEffect
 import dev.anilbeesetti.nextplayer.feature.player.state.rememberBrightnessState
@@ -181,6 +183,14 @@ internal fun MediaPlayerContent(
                     volumeAndBrightnessGestureState = volumeAndBrightnessGestureState,
                     mod69DoubleTapZoom = playerPreferences.mod69DoubleTapZoom,
                     mod69TwoFingerSpeed = playerPreferences.mod69TwoFingerSpeed,
+                    mod69SubtitleModifier = Modifier.mod69SubtitleGestures(
+                        player = player,
+                        enabled = playerPreferences.mod69SubtitleGestures &&
+                            !controlsVisibilityState.controlsLocked &&
+                            !pictureInPictureState.isInPictureInPictureMode &&
+                            !playerPreferences.useSystemCaptionStyle,
+                        textSizeSp = playerPreferences.subtitleTextSize,
+                    ),
                     onTapPlayPause = when (playerPreferences.mod69TapAction) {
                         1 -> { { if (player.isPlaying) player.pause() else player.play() } }
                         2 -> {
@@ -219,6 +229,11 @@ internal fun MediaPlayerContent(
                 }
             },
         )
+        if (playerPreferences.mod69KidsLock && playerPreferences.mod69KidsEffects &&
+            controlsVisibilityState.controlsLocked
+        ) {
+            Mod69TouchEffects()
+        }
         if (volumeAndBrightnessGestureState != null && volumeState != null &&
             brightnessState != null
         ) {

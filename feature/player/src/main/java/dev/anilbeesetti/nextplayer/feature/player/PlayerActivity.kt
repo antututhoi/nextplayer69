@@ -220,6 +220,9 @@ class PlayerActivity : ComponentActivity() {
                 )
                 if (!playerApi.launchInBackground) player.addListener(playbackStateListener)
                 updateKeepScreenOnFlag()
+                if (!isIntentNew && playerPreferences.mod69SmoothSwitch && player.isPlaying) {
+                    player.sendCustomCommand(CustomCommands.MOD69.sessionCommand, Bundle().apply { putString("op", "fade_in") })
+                }
                 startPlayback()
             }
 
@@ -364,6 +367,9 @@ class PlayerActivity : ComponentActivity() {
                 !shouldPlayInBackground
             ) {
                 pause()
+            } else if (playerPreferences.mod69SmoothSwitch && isPlaying) {
+                // 69 mod: no hard cut in the sound when the picture goes away
+                sendCustomCommand(CustomCommands.MOD69.sessionCommand, Bundle().apply { putString("op", "fade_in") })
             }
             if (isInPictureInPictureMode) {
                 finish()
@@ -671,7 +677,9 @@ class PlayerActivity : ComponentActivity() {
     }
 
     private fun updateKeepScreenOnFlag() {
-        if (!playerApi.launchInBackground && mediaController?.isPlaying == true) {
+        val open = mediaController?.isPlaying == true ||
+            (playerPreferences.mod69KeepScreenOn && mediaController != null)
+        if (!playerApi.launchInBackground && open) {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)

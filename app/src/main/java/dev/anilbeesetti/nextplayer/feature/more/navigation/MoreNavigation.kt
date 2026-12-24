@@ -4,6 +4,8 @@ import androidx.compose.runtime.SideEffect
 import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
+import dev.anilbeesetti.nextplayer.feature.more.screens.collections.CollectionsScreen
+import dev.anilbeesetti.nextplayer.feature.more.screens.collections.CollectionsViewModel
 import dev.anilbeesetti.nextplayer.feature.more.screens.history.HistoryScreen
 import dev.anilbeesetti.nextplayer.feature.more.screens.history.HistoryViewModel
 import dev.anilbeesetti.nextplayer.feature.more.screens.more.MoreScreen
@@ -23,12 +25,16 @@ object HistoryRoute : NavKey
 @Serializable
 object TrashRoute : NavKey
 
+@Serializable
+object CollectionsRoute : NavKey
+
 fun EntryProviderScope<NavKey>.moreEntry(
     onHistoryClick: () -> Unit,
     onPlayVideo: (String) -> Unit,
     onSettingsClick: () -> Unit,
     onTrashClick: () -> Unit,
     onVaultClick: () -> Unit,
+    onCollectionsClick: () -> Unit,
 ) {
     entry<MoreRoute> {
         val output = MoreViewModel.Output(
@@ -37,6 +43,7 @@ fun EntryProviderScope<NavKey>.moreEntry(
             openSettings = onSettingsClick,
             openTrash = onTrashClick,
             openVault = onVaultClick,
+            openCollections = onCollectionsClick,
         )
         val viewModel = koinViewModel<MoreViewModel>(
             parameters = { parametersOf(output) },
@@ -78,6 +85,27 @@ fun EntryProviderScope<NavKey>.trashEntry(
         SideEffect { viewModel.output = output }
         TrashScreen(viewModel = viewModel)
     }
+}
+
+fun EntryProviderScope<NavKey>.collectionsEntry(
+    onNavigateUp: () -> Unit,
+    onPlayVideo: (String, List<String>) -> Unit,
+) {
+    entry<CollectionsRoute> {
+        val output = CollectionsViewModel.Output(
+            navigateUp = onNavigateUp,
+            playVideo = onPlayVideo,
+        )
+        val viewModel = koinViewModel<CollectionsViewModel>(
+            parameters = { parametersOf(output) },
+        )
+        SideEffect { viewModel.output = output }
+        CollectionsScreen(viewModel = viewModel)
+    }
+}
+
+fun NavBackStack<NavKey>.navigateToCollections() {
+    add(element = CollectionsRoute)
 }
 
 fun NavBackStack<NavKey>.navigateToMore() {
