@@ -135,7 +135,21 @@ class PlayerActivity : ComponentActivity() {
 
         override fun onPlaybackStateChanged(playbackState: Int) {
             if (playbackState == Player.STATE_READY) hasPlaybackStarted = true
-            if (playbackState == Player.STATE_ENDED) {
+            if (playbackState == Player.STATE_ENDED && mod69QueueJob?.isActive == true) {
+                // a very short video was over before its folder was read: go on once it is there
+                val queue = mod69QueueJob
+                lifecycleScope.launch {
+                    queue?.join()
+                    val controller = mediaController ?: return@launch
+                    if (controller.playbackState != Player.STATE_ENDED) return@launch
+                    if (controller.hasNextMediaItem()) {
+                        controller.seekToNextMediaItem()
+                    } else {
+                        isPlaybackFinished = true
+                        finishAndStopPlayerSession()
+                    }
+                }
+            } else if (playbackState == Player.STATE_ENDED) {
                 isPlaybackFinished = mediaController?.playbackState == Player.STATE_ENDED
                 finishAndStopPlayerSession()
             }
@@ -453,6 +467,10 @@ class PlayerActivity : ComponentActivity() {
             else -> getMediaContentUri(uri)
         }
         val explicitPlaylist = request.getPlaylist()
+        if (explicitPlaylist.isEmpty() && mediaContentUri != null && !request.launchInBackground) {
+            mod69PlayThenQueue(request, mediaContentUri)
+            return@withContext
+        }
         val playlist = explicitPlaylist.takeIf { it.isNotEmpty() }
             ?: mediaContentUri?.let { mediaUri ->
                 viewModel.getPlaylistFromUri(uri = mediaUri)
@@ -496,6 +514,40 @@ class PlayerActivity : ComponentActivity() {
                 mediaItemIndexToPlay,
                 request.position?.toLong() ?: C.TIME_UNSET,
             )
+        }
+    }
+
+    private var mod69QueueJob: Job? = null
+
+    /**
+     * 69 mod: the tapped video starts right away on its own; the rest of its folder (next / previous)
+     * is put around it while it already plays. Big folders kept the screen black for seconds before.
+     */
+    private suspend fun mod69PlayThenQueue(request: PlayerApi, mediaUri: Uri) {
+        val item = request.createMediaItems(listOf(mediaUri.toString()), 0, emptyList())
+        currentCoroutineContext().ensureActive()
+        withContext(Dispatchers.Main) {
+            mod69QueueJob?.cancel()
+            startQueue(request, item, 0, request.position?.toLong() ?: C.TIME_UNSET)
+            mod69QueueJob = lifecycleScope.launch {
+                val folder = withContext(Dispatchers.Default) {
+                    viewModel.getPlaylistFromUri(uri = mediaUri).map { it.uriString }
+                }
+                val index = folder.indexOf(mediaUri.toString())
+                val controller = mediaController ?: return@launch
+                fun stillAlone() = controller.mediaItemCount == 1 &&
+                    controller.currentMediaItem?.mediaId == mediaUri.toString()
+                if (index < 0 || !stillAlone()) return@launch
+                val items = withContext(Dispatchers.Default) {
+                    folder.map { MediaItem.Builder().setUri(it).setMediaId(it).build() }
+                }
+                if (!stillAlone()) return@launch
+                // what follows comes first, so "next" works as early as possible
+                if (index < items.lastIndex) {
+                    controller.addMediaItems(1, items.subList(index + 1, items.size))
+                }
+                if (index > 0) controller.addMediaItems(0, items.subList(0, index))
+            }
         }
     }
 
