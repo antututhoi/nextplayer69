@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  speed:
+  build:
     strategy:
       fail-fast: false
       matrix:
@@ -14,7 +14,7 @@ jobs:
           - { v: new, ref: perf69 }
     name: ${{ matrix.v }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: { path: tools, persist-credentials: false }
@@ -31,6 +31,17 @@ jobs:
           chmod +x gradlew
           for t in 1 2 3; do ./gradlew :app:assembleRelease --stacktrace > build.log 2>&1 && break; grep -E "^e: |What went wrong" -A3 build.log | head -40; grep -q "^e: " build.log && exit 1; sleep 30; done
           mkdir -p ../apk && cp app/build/outputs/apk/release/*.apk ../apk/ && ls -la ../apk
+      - uses: actions/upload-artifact@v4
+        with: { name: "apk-${{ matrix.v }}", path: apk }
+  speed:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: tools, persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { path: apks }
       - name: Sample videos
         run: |
           sudo apt-get update -qq; sudo apt-get install -y -qq ffmpeg >/dev/null; mkdir -p s
@@ -50,7 +61,7 @@ jobs:
           disk-size: 6G
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash tools/.perf69/run.sh ${{ matrix.v }}
+          script: bash tools/.perf69/run.sh
       - name: Details
         if: always()
         run: |

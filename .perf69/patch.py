@@ -60,3 +60,11 @@ class SlowCloud : ContentProvider() {
     }
 }
 ''')
+
+p=glob.glob('app/src/main/java/dev/anilbeesetti/nextplayer/*Application*.kt')[0]; s=open(p).read()
+s=s.replace('super.onCreate()','android.util.Log.i("Perf69","app create")\n        super.onCreate()',1)
+i=s.index('super.onCreate()'); j=s.index('\n    }',i); s=s[:j]+'\n        android.util.Log.i("Perf69","app created")'+s[j:]
+open(p,'w').write(s)
+p='app/src/main/java/dev/anilbeesetti/nextplayer/MainActivity.kt'; s=open(p).read()
+s=s.replace('super.onCreate(savedInstanceState)','android.util.Log.i("Perf69","activity create")\n        super.onCreate(savedInstanceState)',1)
+open(p,'w').write(s)
