@@ -8,6 +8,9 @@ import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.TransferListener
 import dev.anilbeesetti.nextplayer.core.media.network.NetworkUri
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.koin.core.annotation.Single
 
 /**
@@ -33,7 +36,20 @@ class NextDataSourceFactory(private val context: Context, private val sessions: 
             }
         }.createDataSource()),
         network = NetworkDataSource(sessions = sessions),
+        cloud = Mod69CloudDataSource(
+            context = context,
+            normal = Mod69SafeDataSource(DefaultDataSource.Factory(context).createDataSource()),
+        ),
+        isCloud = { Mod69CloudFiles.handles(context = context, uri = it) },
     )
+
+    /** 69 mod: gets the connection and the first bytes ready while the player screen opens. */
+    fun warmUp(uri: Uri) {
+        Mod69CloudFiles.warmUp(context = context, uri = uri)
+        if (NetworkUri.isNetworkUri(uri = uri)) {
+            CoroutineScope(Dispatchers.IO).launch { runCatching { sessions.sizeOf(uri = uri) } }
+        }
+    }
 
     companion object {
         /** 69 mod: custom HTTP User-Agent, empty = Media3 default. Set by the player service. */
@@ -42,7 +58,10 @@ class NextDataSourceFactory(private val context: Context, private val sessions: 
     }
 
     /** Disconnects the network client held for playback. Call when the player is released. */
-    suspend fun release() = sessions.release()
+    suspend fun release() {
+        Mod69CloudFiles.closeIdle()
+        sessions.release()
+    }
 }
 
 /**
@@ -53,12 +72,18 @@ class NextDataSourceFactory(private val context: Context, private val sessions: 
 private class SchemeDispatchingDataSource(
     private val default: DataSource,
     private val network: DataSource,
+    private val cloud: DataSource,
+    private val isCloud: (Uri) -> Boolean,
 ) : DataSource {
 
     private var delegate: DataSource? = null
 
     override fun open(dataSpec: DataSpec): Long {
-        val target = if (NetworkUri.isNetworkUri(dataSpec.uri)) network else default
+        val target = when {
+            NetworkUri.isNetworkUri(dataSpec.uri) -> network
+            isCloud(dataSpec.uri) -> cloud
+            else -> default
+        }
         delegate = target
         return target.open(dataSpec)
     }
@@ -80,6 +105,7 @@ private class SchemeDispatchingDataSource(
     override fun addTransferListener(transferListener: TransferListener) {
         default.addTransferListener(transferListener)
         network.addTransferListener(transferListener)
+        cloud.addTransferListener(transferListener)
     }
 
     override fun getResponseHeaders(): Map<String, List<String>> =

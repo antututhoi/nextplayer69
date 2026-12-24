@@ -6,6 +6,7 @@ import dev.anilbeesetti.nextplayer.core.media.network.NetworkClientFactory
 import dev.anilbeesetti.nextplayer.core.media.network.NetworkConnectionResolver
 import dev.anilbeesetti.nextplayer.core.media.network.NetworkUri
 import dev.anilbeesetti.nextplayer.core.model.NetworkConnection
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -42,11 +43,20 @@ class NetworkSessions(
         )
     }
 
+    // 69 mod: the player opens the same file again for every jump; its size is asked once
+    private val sizes = ConcurrentHashMap<Uri, Long>()
+
+    suspend fun sizeOf(uri: Uri, target: NetworkTarget? = null): Long = sizes[uri] ?: run {
+        val at = target ?: target(uri = uri)
+        at.client.fileSize(at.filePath).also { if (it > 0) sizes[uri] = it }
+    }
+
     /** Disconnects the active client. The cache stays usable — the next [target] reconnects. */
     suspend fun release() = mutex.withLock {
         client?.let(block = ::disconnectDetached)
         connection = null
         client = null
+        sizes.clear()
     }
 
     private suspend fun resolve(uri: Uri): NetworkUri.Target {

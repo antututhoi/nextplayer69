@@ -1,0 +1,13 @@
+# 69 mod: Android compiles these parts ahead of time, so the first screens start faster
+HSPLdev/anilbeesetti/nextplayer/**->**(**)**
+Ldev/anilbeesetti/nextplayer/**;
+HSPLorg/koin/**->**(**)**
+Lorg/koin/**;
+HSPLcoil3/**->**(**)**
+Lcoil3/**;
+HSPLandroidx/navigation3/**->**(**)**
+Landroidx/navigation3/**;
+HSPLandroidx/media3/session/**->**(**)**
+HSPLandroidx/media3/exoplayer/**->**(**)**
+HSPLandroidx/media3/extractor/**->**(**)**
+HSPLandroidx/media3/common/**->**(**)**

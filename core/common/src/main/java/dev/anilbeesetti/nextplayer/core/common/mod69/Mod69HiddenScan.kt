@@ -6,6 +6,14 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import org.json.JSONObject
 
 /**
@@ -26,26 +34,59 @@ object Mod69HiddenScan {
     fun setShowHidden(context: Context, on: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean("hidden", on).apply()
         cacheAt = 0
+        versionInternal.value++
     }
 
     fun hasAccess(): Boolean = Build.VERSION.SDK_INT < 30 || Environment.isExternalStorageManager()
 
-    @Volatile private var cache: List<SafLibrary.Entry> = emptyList()
+    @Volatile private var cache: List<SafLibrary.Entry>? = null
 
     @Volatile private var cacheAt = 0L
+
+    private val versionInternal = MutableStateFlow(0)
+
+    /** Goes up when a background scan found something different. */
+    val version: StateFlow<Int> = versionInternal.asStateFlow()
+
+    private val scanning = AtomicBoolean()
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     /** Hidden / .nomedia videos under [folderPath] (all when null). Empty when the setting is off. */
     @Synchronized
     fun entriesUnder(context: Context, folderPath: String?): List<SafLibrary.Entry> {
         if (!showHidden(context) || !hasAccess()) return emptyList()
-        if (System.currentTimeMillis() - cacheAt > 30_000) {
-            cache = runCatching { scan(context) }.getOrDefault(emptyList())
+        val app = context.applicationContext
+        // the first time ever this waits for the scan; later the saved list is used at once and a
+        // new scan runs in the background (walking all folders took many seconds at each start)
+        val list = cache ?: readList(app)?.also { cache = it } ?: scanAndSave(app)
+        if (System.currentTimeMillis() - cacheAt > 30_000 && scanning.compareAndSet(false, true)) {
             cacheAt = System.currentTimeMillis()
+            scope.launch {
+                try {
+                    val before = cache
+                    if (scanAndSave(app) != before) versionInternal.value++
+                } finally {
+                    scanning.set(false)
+                }
+            }
         }
-        if (folderPath == null) return cache
+        if (folderPath == null) return list
         val prefix = "$folderPath/"
-        return cache.filter { it.path.startsWith(prefix) }
+        return list.filter { it.path.startsWith(prefix) }
     }
+
+    private fun scanAndSave(context: Context): List<SafLibrary.Entry> {
+        val list = runCatching { scan(context) }.getOrDefault(emptyList())
+        cache = list
+        cacheAt = System.currentTimeMillis()
+        runCatching { listFile(context).writeText(SafLibrary.toJson(list).toString()) }
+        return list
+    }
+
+    private fun listFile(context: Context) = File(context.filesDir, "mod69_hidden_list.json")
+
+    private fun readList(context: Context): List<SafLibrary.Entry>? =
+        runCatching { SafLibrary.fromJson(org.json.JSONArray(listFile(context).readText())) }.getOrNull()
 
     private fun scan(context: Context): List<SafLibrary.Entry> {
         val root = Environment.getExternalStorageDirectory() ?: return emptyList()

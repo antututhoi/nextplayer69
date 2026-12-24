@@ -12,9 +12,10 @@ import androidx.annotation.RequiresApi
 import dev.anilbeesetti.nextplayer.core.common.di.DiQualifiers
 import dev.anilbeesetti.nextplayer.core.common.extensions.VIDEO_COLLECTION_URI
 import dev.anilbeesetti.nextplayer.core.common.extensions.prettyName
+import dev.anilbeesetti.nextplayer.core.common.mod69.Mod69HiddenScan
 import dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary
-import kotlinx.coroutines.flow.combine
 import java.io.File
+import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -22,11 +23,17 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.koin.core.annotation.Named
 import org.koin.core.annotation.Single
@@ -68,7 +75,7 @@ class MediaStoreMediaService(
      * [debounce] so downstream collectors re-query at most once per quiet window.
      */
     @OptIn(FlowPreview::class)
-    private val mediaChanges: Flow<Unit> = callbackFlow {
+    private val mediaChanges: Flow<Long> = callbackFlow {
         val observer = object : ContentObserver(null) {
             override fun onChange(selfChange: Boolean) {
                 trySend(element = Unit)
@@ -83,6 +90,7 @@ class MediaStoreMediaService(
         awaitClose { context.contentResolver.unregisterContentObserver(observer) }
     }
         .combine(SafLibrary.version) { _, _ -> Unit }
+        .combine(Mod69HiddenScan.version) { _, _ -> changeCount.incrementAndGet() }
         // 69 mod: at most one re-query per second, but never wait for a quiet moment: while a cloud
         // folder is read the list changes all the time, and "debounce" kept the home screen empty
         .mod69Throttle(1_000L)
@@ -92,22 +100,54 @@ class MediaStoreMediaService(
             replay = 1,
         )
 
+    // 69 mod: several screens ask for the same list at the same time. It is read once per change and
+    // shared; before, every one of them queried MediaStore and checked every file again.
+    private val changeCount = AtomicLong()
+    private val listLock = Mutex()
+    private val savedList = Mod69VideoSnapshot(context = context)
+
+    @Volatile
+    private var loaded: Pair<Long, List<MediaVideo>>? = null
+
+    private suspend fun videosOf(change: Long): List<MediaVideo> = listLock.withLock {
+        loaded?.takeIf { it.first >= change }?.let { return it.second }
+        val before = loaded?.second
+        val videos = fetchVideos(folderPath = null)
+        loaded = change to videos
+        if (videos != before) applicationScope.launch(Dispatchers.IO) { savedList.write(videos) }
+        videos
+    }
+
+    override fun loadedVideos(): List<MediaVideo> = loaded?.second.orEmpty()
+
+    private fun List<MediaVideo>.under(folderPath: String?): List<MediaVideo> {
+        if (folderPath == null) return this
+        val prefix = "$folderPath/"
+        return filter { it.path.startsWith(prefix = prefix) }
+    }
+
     override fun observeFolders(folderPath: String?): Flow<List<MediaFolder>> = observeMedia {
-        fetchFolders(folderPath = folderPath)
+        foldersOf(videos = videosOf(change = it).under(folderPath = folderPath))
     }
 
     override fun observeVideos(folderPath: String?): Flow<List<MediaVideo>> = observeMedia {
-        fetchVideos(folderPath = folderPath)
+        videosOf(change = it).under(folderPath = folderPath)
     }
+
+    override fun observeVideosQuick(folderPath: String?): Flow<List<MediaVideo>> = flow {
+        val first = loaded?.second ?: savedList.read()
+        if (!first.isNullOrEmpty()) emit(value = first.under(folderPath = folderPath))
+        emitAll(flow = observeVideos(folderPath = folderPath))
+    }.flowOn(context = Dispatchers.IO).distinctUntilChanged()
 
     override fun observeTrashVideos(): Flow<List<MediaVideo>> = observeMedia {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) queryTrashVideos() else emptyList()
     }
 
-    private fun <T> observeMedia(query: suspend () -> List<T>): Flow<List<T>> = mediaChanges
-        .map {
+    private fun <T> observeMedia(query: suspend (Long) -> List<T>): Flow<List<T>> = mediaChanges
+        .map { change ->
             try {
-                query()
+                query(change)
             } catch (e: IllegalArgumentException) {
                 // A volume can disappear before MediaProvider opens it. Handle each
                 // notification separately so observers can recover when storage returns.
@@ -125,23 +165,21 @@ class MediaStoreMediaService(
 
     override suspend fun fetchFolders(folderPath: String?): List<MediaFolder> =
         withContext(Dispatchers.IO) {
-            val videos = fetchVideos(folderPath = folderPath)
+            foldersOf(videos = fetchVideos(folderPath = folderPath))
+        }
 
-            val videosByFolder = videos.groupBy { File(it.path).parentFile }
-
-            return@withContext videosByFolder.mapNotNull { (folder, folderVideos) ->
-                folder?.let {
-                    MediaFolder(
-                        path = it.path,
-                        name = it.prettyName,
-                        dateModified =
-                            folderVideos.maxOfOrNull { video -> video.dateModified } ?: 0L,
-                        totalSize = folderVideos.sumOf { video -> video.size },
-                        totalDuration = folderVideos.sumOf { video -> video.duration },
-                        videosCount = folderVideos.size,
-                        foldersCount = 0,
-                    )
-                }
+    private fun foldersOf(videos: List<MediaVideo>): List<MediaFolder> =
+        videos.groupBy { File(it.path).parentFile }.mapNotNull { (folder, folderVideos) ->
+            folder?.let {
+                MediaFolder(
+                    path = it.path,
+                    name = it.prettyName,
+                    dateModified = folderVideos.maxOfOrNull { video -> video.dateModified } ?: 0L,
+                    totalSize = folderVideos.sumOf { video -> video.size },
+                    totalDuration = folderVideos.sumOf { video -> video.duration },
+                    videosCount = folderVideos.size,
+                    foldersCount = 0,
+                )
             }
         }
 
@@ -153,7 +191,7 @@ class MediaStoreMediaService(
                 emptyList()
             } else {
                 val known = local.mapTo(HashSet()) { it.path }
-                dev.anilbeesetti.nextplayer.core.common.mod69.Mod69HiddenScan.entriesUnder(context, folderPath)
+                Mod69HiddenScan.entriesUnder(context, folderPath)
                     .filter { it.path !in known }.map { it.toMediaVideo() }
             }
             local + hidden + SafLibrary.entriesUnder(context, folderPath).map { it.toMediaVideo() }
@@ -281,9 +319,10 @@ class MediaStoreMediaService(
         val cursor = checkNotNull(value = query()) {
             "MediaStore returned no cursor for the video query"
         }
+        val existing = Mod69ExistingFiles()
         cursor.use {
             while (cursor.moveToNext()) {
-                val video = cursor.toMediaVideo() ?: continue
+                val video = cursor.toMediaVideo(exists = existing::contains) ?: continue
                 mediaVideos.add(element = video)
             }
         }
@@ -317,7 +356,7 @@ class MediaStoreMediaService(
      * and made vault playback close immediately. Resolving column indices safely up front avoids
      * that crash and simply reports "not found" for any uri that isn't a MediaStore video uri.
      */
-    private fun Cursor.toMediaVideo(): MediaVideo? {
+    private fun Cursor.toMediaVideo(exists: (File) -> Boolean = File::exists): MediaVideo? {
         val dataIndex =
             getColumnIndex(MediaStore.Video.Media.DATA).takeIf { it >= 0 } ?: return null
         val idIndex = getColumnIndex(MediaStore.Video.Media._ID).takeIf { it >= 0 } ?: return null
@@ -338,7 +377,7 @@ class MediaStoreMediaService(
 
         val path = getString(dataIndex) ?: return null
         val file = File(path)
-        if (!file.exists()) return null
+        if (!exists(file)) return null
         val id = getLong(idIndex)
         return MediaVideo(
             id = id,
@@ -357,6 +396,27 @@ class MediaStoreMediaService(
             dateModified = getLong(dateModifiedIndex),
             dateAdded = getLong(dateAddedIndex),
         )
+    }
+}
+
+/**
+ * 69 mod: "is this file still there" for a long list: reads each folder once instead of asking the
+ * phone's (slow) storage layer about every single file.
+ */
+private class Mod69ExistingFiles {
+    private val names = HashMap<String, Set<String>>()
+    private val asked = HashMap<String, Int>()
+
+    fun contains(file: File): Boolean {
+        val dir = file.parent ?: return file.exists()
+        val listed = names[dir] ?: run {
+            // a folder with only a few videos is quicker to ask file by file
+            val count = (asked[dir] ?: 0) + 1
+            asked[dir] = count
+            if (count < 4) return file.exists()
+            (File(dir).list()?.toHashSet() ?: emptySet()).also { names[dir] = it }
+        }
+        return file.name in listed || file.exists()
     }
 }
 

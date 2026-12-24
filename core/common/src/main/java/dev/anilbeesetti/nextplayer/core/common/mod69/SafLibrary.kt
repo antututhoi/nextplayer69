@@ -69,7 +69,7 @@ object SafLibrary {
     private var subs: Map<String, String> = emptyMap()
 
     /** Subtitles next to a cloud video with the same name (or "name.lang.srt"). */
-    fun subtitlesFor(context: Context, videoPath: String): List<Uri> {
+    fun subtitlesFor(context: Context, videoPath: String): List<Pair<Uri, String>> {
         ensureLoaded(context)
         val dir = videoPath.substringBeforeLast('/')
         val base = videoPath.substringAfterLast('/').substringBeforeLast('.')
@@ -78,7 +78,7 @@ object SafLibrary {
             val name = path.substringAfterLast('/')
             (pdir == dir || pdir == "$dir/Subs" || pdir == "$dir/subs") &&
                 (name.substringBeforeLast('.') == base || name.startsWith("$base."))
-        }.entries.sortedBy { it.key.length }.map { Uri.parse(it.value) }
+        }.entries.sortedBy { it.key.length }.map { Uri.parse(it.value) to it.key.substringAfterLast('/') }
     }
 
     private val versionInternal = MutableStateFlow(0)
@@ -159,20 +159,7 @@ object SafLibrary {
             }.getOrDefault(emptyList())
             setEntries(
                 runCatching {
-                    val arr = JSONArray(File(dir, "mod69_saf_index.json").readText())
-                    List(arr.length()) { i ->
-                        val o = arr.getJSONObject(i)
-                        Entry(
-                            uri = o.getString("u"),
-                            path = o.getString("p"),
-                            name = o.getString("n"),
-                            size = o.optLong("s"),
-                            modified = o.optLong("m"),
-                            duration = o.optLong("d"),
-                            width = o.optInt("w"),
-                            height = o.optInt("h"),
-                        )
-                    }
+                    fromJson(JSONArray(File(dir, "mod69_saf_index.json").readText()))
                 }.getOrDefault(emptyList()),
             )
             subs = runCatching {
@@ -236,17 +223,35 @@ object SafLibrary {
         File(dir, "mod69_saf_roots.json").writeText(arr.toString())
     }
 
-    private fun saveEntries() {
+    internal fun fromJson(arr: JSONArray): List<Entry> = List(arr.length()) { i ->
+        val o = arr.getJSONObject(i)
+        Entry(
+            uri = o.getString("u"),
+            path = o.getString("p"),
+            name = o.getString("n"),
+            size = o.optLong("s"),
+            modified = o.optLong("m"),
+            duration = o.optLong("d"),
+            width = o.optInt("w"),
+            height = o.optInt("h"),
+        )
+    }
+
+    internal fun toJson(list: List<Entry>): JSONArray {
         val arr = JSONArray()
-        entries.forEach {
+        list.forEach {
             arr.put(
                 JSONObject().put("u", it.uri).put("p", it.path).put("n", it.name)
                     .put("s", it.size).put("m", it.modified).put("d", it.duration)
                     .put("w", it.width).put("h", it.height),
             )
         }
+        return arr
+    }
+
+    private fun saveEntries() {
         val tmp = File(dir, "mod69_saf_index.json.tmp")
-        tmp.writeText(arr.toString())
+        tmp.writeText(toJson(entries).toString())
         tmp.renameTo(File(dir, "mod69_saf_index.json"))
     }
 

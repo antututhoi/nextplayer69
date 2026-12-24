@@ -31,8 +31,10 @@ import androidx.media3.session.SessionToken
 import com.google.common.util.concurrent.ListenableFuture
 import dev.anilbeesetti.nextplayer.core.common.extensions.getInitialDirectoryUri
 import dev.anilbeesetti.nextplayer.core.common.extensions.getMediaContentUri
+import dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary
 import dev.anilbeesetti.nextplayer.core.common.service.registerForSuspendActivityResult
 import dev.anilbeesetti.nextplayer.core.data.repository.PlaylistRepository
+import dev.anilbeesetti.nextplayer.core.media.network.datasource.NextDataSourceFactory
 import dev.anilbeesetti.nextplayer.core.ui.R as coreUiR
 import dev.anilbeesetti.nextplayer.core.ui.theme.NextPlayerTheme
 import dev.anilbeesetti.nextplayer.feature.player.extensions.OpenDocumentAtInitialUri
@@ -80,6 +82,8 @@ internal fun shouldResumeExistingPlayback(
 class PlayerActivity : ComponentActivity() {
 
     private val playlistRepository: PlaylistRepository by inject()
+
+    private val dataSourceFactory: NextDataSourceFactory by inject()
 
     private val viewModel: PlayerViewModel by viewModel { parametersOf(playerOutput()) }
     val playerPreferences get() = viewModel.state.value.playerPreferences
@@ -159,6 +163,8 @@ class PlayerActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         dev.anilbeesetti.nextplayer.core.common.mod69.Mod69Busy.playerOpen = true
         dev.anilbeesetti.nextplayer.core.common.mod69.Mod69LastOpened.set(this, intent.data)
+        // 69 mod: cloud videos are opened now, while this screen is still being built
+        if (savedInstanceState == null) intent.data?.let(block = dataSourceFactory::warmUp)
         activityCreated = true
         playerApi = request
         if (request.launchInBackground && intent.data == null) {
@@ -434,7 +440,12 @@ class PlayerActivity : ComponentActivity() {
             return@withContext
         }
 
-        val mediaContentUri = if (request.isApiAccess) null else getMediaContentUri(uri)
+        val mediaContentUri = when {
+            request.isApiAccess -> null
+            // 69 mod: videos in cloud folders get their folder as the queue too (next / previous)
+            SafLibrary.findByUri(context = this@PlayerActivity, uri = uri) != null -> uri
+            else -> getMediaContentUri(uri)
+        }
         val explicitPlaylist = request.getPlaylist()
         val playlist = explicitPlaylist.takeIf { it.isNotEmpty() }
             ?: mediaContentUri?.let { mediaUri ->
@@ -599,6 +610,7 @@ class PlayerActivity : ComponentActivity() {
             val previousBackgroundMode = playerApi.launchInBackground
             playbackRequestJob?.cancel()
             setIntent(intent)
+            intent.data?.let(block = dataSourceFactory::warmUp)
             playerApi = PlayerApi(intent)
             if (playerApi.launchInBackground) mediaController?.removeListener(playbackStateListener)
             isPlaybackFinished = false

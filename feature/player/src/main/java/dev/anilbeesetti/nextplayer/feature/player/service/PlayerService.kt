@@ -48,9 +48,11 @@ import dev.anilbeesetti.nextplayer.core.common.di.DiQualifiers
 import dev.anilbeesetti.nextplayer.core.common.extensions.getFilenameFromUri
 import dev.anilbeesetti.nextplayer.core.common.extensions.getLocalSubtitles
 import dev.anilbeesetti.nextplayer.core.common.extensions.getPath
+import dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary
 import dev.anilbeesetti.nextplayer.core.data.repository.MediaRepository
 import dev.anilbeesetti.nextplayer.core.data.repository.PreferencesRepository
 import dev.anilbeesetti.nextplayer.core.media.network.NetworkUri
+import dev.anilbeesetti.nextplayer.core.media.network.datasource.Mod69CloudFiles
 import dev.anilbeesetti.nextplayer.core.media.network.datasource.NextDataSourceFactory
 import dev.anilbeesetti.nextplayer.core.model.LoopMode
 import dev.anilbeesetti.nextplayer.core.model.PlayerPreferences
@@ -65,6 +67,8 @@ import dev.anilbeesetti.nextplayer.feature.player.extensions.copy
 import dev.anilbeesetti.nextplayer.feature.player.extensions.externalAudio
 import dev.anilbeesetti.nextplayer.feature.player.extensions.externalAudioIndex
 import dev.anilbeesetti.nextplayer.feature.player.extensions.getManuallySelectedTrackIndex
+import dev.anilbeesetti.nextplayer.feature.player.extensions.mod69IsLight
+import dev.anilbeesetti.nextplayer.feature.player.extensions.mod69WithLight
 import dev.anilbeesetti.nextplayer.feature.player.extensions.positionMs
 import dev.anilbeesetti.nextplayer.feature.player.extensions.setExtras
 import dev.anilbeesetti.nextplayer.feature.player.extensions.setIsScrubbingModeEnabled
@@ -99,6 +103,7 @@ import kotlinx.coroutines.guava.future
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.koin.android.ext.android.inject
 import org.koin.core.qualifier.named
 
@@ -241,6 +246,7 @@ class PlayerService : MediaSessionService() {
             restoreDecoderChoices(mediaItem = mediaItem)
             isMediaItemReady = false
             loadArtworkForCurrentMediaItem()
+            if (mediaItem?.mod69IsLight == true) mod69CompleteNearby()
             mediaItem?.mediaMetadata?.let { metadata ->
                 mediaSession?.player?.run {
                     playerSpecificSubtitleDelayMilliseconds =
@@ -454,6 +460,7 @@ class PlayerService : MediaSessionService() {
                 return
             }
             val currentMediaItem = player.currentMediaItem ?: return
+            mod69CompleteNearby()
             val duration = player.duration.validDurationOrNull()
             // Update the media metadata duration so that it will be used later in position discontinuity handling
             player.replaceMediaItem(
@@ -606,7 +613,7 @@ class PlayerService : MediaSessionService() {
             playbackRequestGeneration++
             val request = serviceScope.future {
                 val updatedMediaItems = withContext(Dispatchers.Default) {
-                    updatedMediaItemsWithMetadata(mediaItems = mediaItems)
+                    updatedMediaItemsWithMetadata(mediaItems = mediaItems, startIndex = startIndex)
                 }
                 MediaSession.MediaItemsWithStartPosition(
                     updatedMediaItems,
@@ -629,7 +636,9 @@ class PlayerService : MediaSessionService() {
             controller: MediaSession.ControllerInfo,
             mediaItems: MutableList<MediaItem>,
         ): ListenableFuture<MutableList<MediaItem>> = serviceScope.future(Dispatchers.Default) {
-            val updatedMediaItems = updatedMediaItemsWithMetadata(mediaItems = mediaItems)
+            // 69 mod: added behind the playing one, so none of them is needed right now
+            val updatedMediaItems =
+                updatedMediaItemsWithMetadata(mediaItems = mediaItems, startIndex = -1)
             return@future updatedMediaItems.toMutableList()
         }
 
@@ -951,7 +960,7 @@ class PlayerService : MediaSessionService() {
         cancelPendingMediaItems()
         val generation = ++playbackRequestGeneration
         val updatedItems = withContext(Dispatchers.Default) {
-            updatedMediaItemsWithMetadata(items)
+            updatedMediaItemsWithMetadata(mediaItems = items, startIndex = index)
         }
         if (generation != playbackRequestGeneration || mediaSession !== session) {
             return SessionResult(SessionError.ERROR_INVALID_STATE)
@@ -1027,17 +1036,17 @@ class PlayerService : MediaSessionService() {
             )
         }
 
-        dev.anilbeesetti.nextplayer.core.media.network.datasource.NextDataSourceFactory.userAgent =
+        NextDataSourceFactory.userAgent =
             playerPreferences.mod69UserAgent
         val mod69HwPlus = playerPreferences.mod69HwPlus
         val player = ExoPlayer.Builder(applicationContext)
             .apply {
-                // 69 mod: start after a short buffer (MX-like quick start): 0.5 s (HW+) / 1 s instead of 2.5 s,
+                // 69 mod: start after a short buffer (MX-like quick start): 0.5 s instead of 2.5 s,
                 // and refill faster after seeking. Cloud files keep a bigger buffer ahead.
                 setLoadControl(
                     androidx.media3.exoplayer.DefaultLoadControl.Builder()
                         // big buffer ahead (90 s) so short rclone / network slow-downs don't stop the video
-                        .setBufferDurationsMs(40_000, 90_000, if (mod69HwPlus) 500 else 1_000, if (mod69HwPlus) 1_500 else 2_500)
+                        .setBufferDurationsMs(40_000, 90_000, 500, if (mod69HwPlus) 1_500 else 2_500)
                         .setPrioritizeTimeOverSizeThresholds(true)
                         .build(),
                 )
@@ -1178,107 +1187,240 @@ class PlayerService : MediaSessionService() {
 
     private fun Long.validDurationOrNull(): Long? = takeIf { it != C.TIME_UNSET && it >= 0 }
 
+    /**
+     * 69 mod: only the video that starts now is looked up completely. Before, every video of the folder
+     * was (saved state, name, subtitle files in eight folders …) before the first one could play, which
+     * took many seconds in big folders. The others follow in [mod69CompleteNearby].
+     */
     private suspend fun updatedMediaItemsWithMetadata(
         mediaItems: List<MediaItem>,
+        startIndex: Int,
     ): List<MediaItem> = supervisorScope {
-        mediaItems.map { mediaItem ->
-            async {
-                val uri = mediaItem.mediaId.toUri()
-                val isNetwork = mediaItem.isNetworkMediaItem()
+        if (mediaItems.size == 1) return@supervisorScope listOf(completeMediaItem(mediaItems.first()))
+        val first = if (startIndex == C.INDEX_UNSET) 0 else startIndex
+        val starting = mediaItems.getOrNull(first)?.let { async { completeMediaItem(it) } }
+        val states = mediaRepository.getAllVideoStates()
+        val names = mediaRepository.loadedVideoNames()
+        val others = mediaItems.mapIndexed { index, item ->
+            if (index == first) null else lightMediaItem(item, states[item.mediaId], names[item.mediaId])
+        }
+        others.map { it ?: checkNotNull(starting).await() }
+    }
 
-                val video = if (isNetwork) {
-                    null
-                } else {
-                    mediaRepository.getVideoByUri(
-                        uri = mediaItem.mediaId,
-                    )
-                }
-                val videoState = mediaRepository.getVideoState(uri = mediaItem.mediaId)
-
-                val externalSubs = videoState?.externalSubs ?: emptyList()
-                val savedAudio = videoState?.externalAudio.orEmpty()
-                val externalAudio = withContext(Dispatchers.IO) {
-                    savedAudio.filter { uri ->
-                        runCatching {
-                            contentResolver.openAssetFileDescriptor(
-                                uri,
-                                "r",
-                            )?.use { true } == true
-                        }
-                            .getOrDefault(defaultValue = false)
-                    }
-                }
-                val localSubs = if (!isNetwork) {
-                    (videoState?.path ?: getPath(uri = uri))?.let {
-                        if (dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary.isVirtualPath(it)) {
-                            return@let dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary
-                                .subtitlesFor(this@PlayerService, it)
-                                .filter { sub -> sub !in externalSubs }
-                        }
-                        File(it).getLocalSubtitles(
-                            context = this@PlayerService,
-                            excludeSubsList = externalSubs,
-                        )
-                    } ?: emptyList()
-                } else {
-                    emptyList()
-                }
-
-                val existingSubConfigurations =
-                    mediaItem.localConfiguration?.subtitleConfigurations ?: emptyList()
-                val subConfigurations = (localSubs + externalSubs).map { subtitleUri ->
-                    uriToSubtitleConfiguration(
-                        uri = subtitleUri,
-                        subtitleEncoding = playerPreferences.subtitleTextEncoding,
-                    )
-                }
-
-                // Local items get a placeholder now and their real artwork in the background;
-                // network items have no thumbnail to extract, so keep any supplied artwork.
-                val artworkUri = if (isNetwork) {
-                    mediaItem.mediaMetadata.artworkUri ?: getDefaultArtworkUri()
-                } else {
-                    getDefaultArtworkUri()
-                }
-
-                val title =
-                    mediaItem.mediaMetadata.title ?: video?.nameWithExtension
-                        ?: getFilenameFromUri(uri = uri)
-                val positionMs = mediaItem.mediaMetadata.positionMs ?: videoState?.position
-                val videoScale = mediaItem.mediaMetadata.videoZoom ?: videoState?.videoScale
-                val audioTrackIndex =
-                    mediaItem.mediaMetadata.audioTrackIndex ?: videoState?.audioTrackIndex
-                val subtitleTrackIndex =
-                    mediaItem.mediaMetadata.subtitleTrackIndex ?: videoState?.subtitleTrackIndex
-                val subtitleDelay =
-                    mediaItem.mediaMetadata.subtitleDelayMilliseconds
-                        ?: videoState?.subtitleDelayMilliseconds
-                val subtitleSpeed =
-                    mediaItem.mediaMetadata.subtitleSpeed ?: videoState?.subtitleSpeed
-
-                mediaItem.buildUpon().apply {
-                    setSubtitleConfigurations(existingSubConfigurations + subConfigurations)
-                    setMediaMetadata(
-                        MediaMetadata.Builder().apply {
-                            setTitle(title)
-                            setArtworkUri(artworkUri)
-                            setExtras(
-                                positionMs = positionMs,
-                                videoScale = videoScale,
-                                audioTrackIndex = audioTrackIndex.takeIf {
-                                    externalAudio == savedAudio
-                                },
-                                subtitleTrackIndex = subtitleTrackIndex,
-                                subtitleDelayMilliseconds = subtitleDelay,
-                                subtitleSpeed = subtitleSpeed,
-                                videoDecoderMode = mediaItem.mediaMetadata.videoDecoderMode,
-                                audioDecoderMode = mediaItem.mediaMetadata.audioDecoderMode,
-                            )
-                        }.build(),
-                    )
-                }.build().withExternalAudio(uris = externalAudio)
+    private fun lightMediaItem(
+        mediaItem: MediaItem,
+        videoState: dev.anilbeesetti.nextplayer.core.data.models.VideoState?,
+        name: String?,
+    ): MediaItem {
+        val given = mediaItem.mediaMetadata
+        val title = given.title ?: name
+            ?: if (mediaItem.isNetworkMediaItem()) {
+                mediaItem.mediaId.toUri().lastPathSegment.orEmpty()
+            } else {
+                getFilenameFromUri(uri = mediaItem.mediaId.toUri())
             }
-        }.awaitAll()
+        return mediaItem.buildUpon().setMediaMetadata(
+            given.buildUpon()
+                .setTitle(title)
+                .setArtworkUri(given.artworkUri ?: getDefaultArtworkUri())
+                .setExtras(
+                    positionMs = given.positionMs ?: videoState?.position,
+                    videoScale = given.videoZoom ?: videoState?.videoScale,
+                    audioTrackIndex = given.audioTrackIndex ?: videoState?.audioTrackIndex,
+                    subtitleTrackIndex = given.subtitleTrackIndex ?: videoState?.subtitleTrackIndex,
+                    subtitleDelayMilliseconds = given.subtitleDelayMilliseconds
+                        ?: videoState?.subtitleDelayMilliseconds,
+                    subtitleSpeed = given.subtitleSpeed ?: videoState?.subtitleSpeed,
+                    videoDecoderMode = given.videoDecoderMode,
+                    audioDecoderMode = given.audioDecoderMode,
+                )
+                .build(),
+        ).build().mod69WithLight(light = true)
+    }
+
+    private var mod69NearbyJob: Job? = null
+
+    /** 69 mod: subtitle and audio files of the playing entry (when it was light), then the next and previous one. */
+    private fun mod69CompleteNearby() {
+        mod69NearbyJob?.cancel()
+        mod69NearbyJob = serviceScope.launch {
+            val player = mediaSession?.player ?: return@launch
+            val current = player.currentMediaItemIndex
+            for (index in listOf(current, player.nextMediaItemIndex, player.previousMediaItemIndex).distinct()) {
+                if (index !in 0 until player.mediaItemCount) continue
+                val light = player.getMediaItemAt(index)
+                if (!light.mod69IsLight) continue
+                val complete = withContext(Dispatchers.Default) { completeMediaItem(mediaItem = light) }
+                // the queue may have changed meanwhile
+                if (index !in 0 until player.mediaItemCount) continue
+                val now = player.getMediaItemAt(index)
+                if (now.mediaId != light.mediaId || !now.mod69IsLight) continue
+                val hasMore = complete.localConfiguration?.subtitleConfigurations !=
+                    now.localConfiguration?.subtitleConfigurations ||
+                    complete.mediaMetadata.externalAudio.isNotEmpty()
+                val playing = index == player.currentMediaItemIndex
+                player.replaceMediaItem(
+                    index,
+                    when {
+                        !hasMore -> now.mod69WithLight(light = false)
+                        playing -> complete.copy(positionMs = player.currentPosition)
+                        else -> complete
+                    },
+                )
+            }
+        }
+    }
+
+    /** 69 mod: subtitles from a cloud folder that were slow to arrive join the video while it plays. */
+    private fun mod69AddLateSubtitles(
+        mediaId: String,
+        load: kotlinx.coroutines.Deferred<List<MediaItem.SubtitleConfiguration>>,
+    ) {
+        serviceScope.launch {
+            val subtitles = runCatching { load.await() }.getOrNull()?.takeIf { it.isNotEmpty() } ?: return@launch
+            val player = mediaSession?.player ?: return@launch
+            val item = player.currentMediaItem?.takeIf { it.mediaId == mediaId } ?: return@launch
+            val present = item.localConfiguration?.subtitleConfigurations.orEmpty()
+            val missing = subtitles.filter { new -> present.none { it.id == new.id } }
+            if (missing.isEmpty()) return@launch
+            player.replaceMediaItem(
+                player.currentMediaItemIndex,
+                item.buildUpon().setSubtitleConfigurations(present + missing).build()
+                    .copy(positionMs = player.currentPosition),
+            )
+        }
+    }
+
+    /**
+     * 69 mod: subtitle files from a cloud folder are copied to the phone once. If the cloud is slow the
+     * video starts without them and they are added a moment later.
+     */
+    private suspend fun mod69CloudSubtitles(
+        mediaId: String,
+        subtitles: List<Pair<Uri, String>>,
+    ): List<MediaItem.SubtitleConfiguration> {
+        if (subtitles.isEmpty()) return emptyList()
+        val load = applicationScope.async(Dispatchers.IO) {
+            subtitles.take(n = 8).map { (uri, name) ->
+                async {
+                    runCatching {
+                        val copy = Mod69CloudSubtitle.copy(
+                            context = applicationContext,
+                            uri = uri,
+                            name = name,
+                        )
+                        uriToSubtitleConfiguration(
+                            uri = copy,
+                            subtitleEncoding = playerPreferences.subtitleTextEncoding,
+                            label = name,
+                        ).buildUpon().setId(uri.toString()).build()
+                    }.getOrNull()
+                }
+            }.awaitAll().filterNotNull()
+        }
+        withTimeoutOrNull(timeMillis = 1_200) { load.join() }
+        if (load.isCompleted) return runCatching { load.await() }.getOrDefault(defaultValue = emptyList())
+        mod69AddLateSubtitles(mediaId = mediaId, load = load)
+        return emptyList()
+    }
+
+    private suspend fun completeMediaItem(mediaItem: MediaItem): MediaItem = supervisorScope {
+        val uri = mediaItem.mediaId.toUri()
+        val isNetwork = mediaItem.isNetworkMediaItem()
+
+        val video = if (isNetwork) {
+            null
+        } else {
+            mediaRepository.getVideoByUri(
+                uri = mediaItem.mediaId,
+            )
+        }
+        val videoState = mediaRepository.getVideoState(uri = mediaItem.mediaId)
+
+        val externalSubs = videoState?.externalSubs ?: emptyList()
+        val savedAudio = videoState?.externalAudio.orEmpty()
+        val externalAudio = withContext(Dispatchers.IO) {
+            savedAudio.filter { uri ->
+                runCatching {
+                    contentResolver.openAssetFileDescriptor(
+                        uri,
+                        "r",
+                    )?.use { true } == true
+                }
+                    .getOrDefault(defaultValue = false)
+            }
+        }
+        // 69 mod: the real path (the saved state only holds the uri, so subtitles next to the file were
+        // missing from the second time on)
+        val path = if (isNetwork) null else video?.path ?: getPath(uri = uri)
+        val cloudSubs = path?.takeIf(predicate = SafLibrary::isVirtualPath)?.let {
+            SafLibrary.subtitlesFor(this@PlayerService, it).filter { (sub, _) -> sub !in externalSubs }
+        }.orEmpty()
+        val cloudSubConfigurations = mod69CloudSubtitles(mediaId = mediaItem.mediaId, cloudSubs)
+        val localSubs = if (!isNetwork) {
+            path?.takeUnless(predicate = SafLibrary::isVirtualPath)?.let {
+                File(it).getLocalSubtitles(
+                    context = this@PlayerService,
+                    excludeSubsList = externalSubs,
+                )
+            } ?: emptyList()
+        } else {
+            emptyList()
+        }
+
+        val existingSubConfigurations =
+            mediaItem.localConfiguration?.subtitleConfigurations ?: emptyList()
+        val subConfigurations = (localSubs + externalSubs).map { subtitleUri ->
+            uriToSubtitleConfiguration(
+                uri = subtitleUri,
+                subtitleEncoding = playerPreferences.subtitleTextEncoding,
+            )
+        }
+
+        // Local items get a placeholder now and their real artwork in the background;
+        // network items have no thumbnail to extract, so keep any supplied artwork.
+        val artworkUri = if (isNetwork) {
+            mediaItem.mediaMetadata.artworkUri ?: getDefaultArtworkUri()
+        } else {
+            getDefaultArtworkUri()
+        }
+
+        val title =
+            mediaItem.mediaMetadata.title ?: video?.nameWithExtension
+                ?: getFilenameFromUri(uri = uri)
+        val positionMs = mediaItem.mediaMetadata.positionMs ?: videoState?.position
+        val videoScale = mediaItem.mediaMetadata.videoZoom ?: videoState?.videoScale
+        val audioTrackIndex =
+            mediaItem.mediaMetadata.audioTrackIndex ?: videoState?.audioTrackIndex
+        val subtitleTrackIndex =
+            mediaItem.mediaMetadata.subtitleTrackIndex ?: videoState?.subtitleTrackIndex
+        val subtitleDelay =
+            mediaItem.mediaMetadata.subtitleDelayMilliseconds
+                ?: videoState?.subtitleDelayMilliseconds
+        val subtitleSpeed =
+            mediaItem.mediaMetadata.subtitleSpeed ?: videoState?.subtitleSpeed
+
+        return@supervisorScope mediaItem.buildUpon().apply {
+            setSubtitleConfigurations(existingSubConfigurations + subConfigurations + cloudSubConfigurations)
+            setMediaMetadata(
+                MediaMetadata.Builder().apply {
+                    setTitle(title)
+                    setArtworkUri(artworkUri)
+                    setExtras(
+                        positionMs = positionMs,
+                        videoScale = videoScale,
+                        audioTrackIndex = audioTrackIndex.takeIf {
+                            externalAudio == savedAudio
+                        },
+                        subtitleTrackIndex = subtitleTrackIndex,
+                        subtitleDelayMilliseconds = subtitleDelay,
+                        subtitleSpeed = subtitleSpeed,
+                        videoDecoderMode = mediaItem.mediaMetadata.videoDecoderMode,
+                        audioDecoderMode = mediaItem.mediaMetadata.audioDecoderMode,
+                    )
+                }.build(),
+            )
+        }.build().withExternalAudio(uris = externalAudio)
     }
 
     private fun publishDecoderState() {
@@ -1458,6 +1600,12 @@ class PlayerService : MediaSessionService() {
                 } else {
                     mediaItem.mediaId.toUri()
                 }
+            // 69 mod: never read a cloud video a second time for its picture; only use a saved one
+            if (Mod69CloudFiles.handles(context = this@PlayerService, uri = uri)) {
+                return@withContext imageLoader.diskCache?.openSnapshot(uri.toString())?.use { snapshot ->
+                    snapshot.data.toFile().toUri()
+                }
+            }
             return@withContext try {
                 val request = ImageRequest.Builder(context = this@PlayerService)
                     .data(data = uri)

@@ -6,9 +6,11 @@ import coil3.PlatformContext
 import coil3.SingletonImageLoader
 import dev.anilbeesetti.nextplayer.core.common.Logger
 import dev.anilbeesetti.nextplayer.core.common.di.DiQualifiers
+import dev.anilbeesetti.nextplayer.core.common.mod69.SafLibrary
 import dev.anilbeesetti.nextplayer.core.data.repository.NetworkConnectionRepository
 import dev.anilbeesetti.nextplayer.core.media.network.keys.SshKeyStore
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.android.ext.koin.androidContext
@@ -37,6 +39,8 @@ class NextPlayerApplication :
             allowOverride(override = false)
             androidContext(androidContext = this@NextPlayerApplication)
         }
+        // 69 mod: the cloud folder list is ready before the first screen asks for it
+        applicationScope.launch(Dispatchers.IO) { SafLibrary.roots(this@NextPlayerApplication) }
         applicationScope.launch {
             runCatching {
                 initializeSshKeyStore(

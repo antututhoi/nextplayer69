@@ -31,6 +31,16 @@ interface MediaService {
      */
     fun observeVideos(folderPath: String? = null): Flow<List<MediaVideo>>
 
+    /**
+     * 69 mod: like [observeVideos], but the first value can be the list saved by the last run, so
+     * screens have something to show at once. Never use it to decide what no longer exists.
+     */
+    fun observeVideosQuick(folderPath: String? = null): Flow<List<MediaVideo>> =
+        observeVideos(folderPath = folderPath)
+
+    /** 69 mod: the newest list already in memory, without any reading. Empty when there is none yet. */
+    fun loadedVideos(): List<MediaVideo> = emptyList()
+
     fun observeTrashVideos(): Flow<List<MediaVideo>>
 
     /**

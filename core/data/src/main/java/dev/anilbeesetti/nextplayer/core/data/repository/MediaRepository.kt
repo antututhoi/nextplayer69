@@ -52,6 +52,13 @@ interface MediaRepository {
 
     suspend fun getVideoByUri(uri: String): Video?
     suspend fun getVideoState(uri: String): VideoState?
+
+    /** 69 mod: every saved position / choice in one read, by uri (for long play queues). */
+    suspend fun getAllVideoStates(): Map<String, VideoState> = emptyMap()
+
+    /** 69 mod: file names by uri of the videos already in memory. Reads nothing. */
+    fun loadedVideoNames(): Map<String, String> = emptyMap()
+
     suspend fun getMediaInfo(uri: String): MediaInfo?
     suspend fun clearPlaybackHistory()
     suspend fun updateMediumLastPlayedTime(

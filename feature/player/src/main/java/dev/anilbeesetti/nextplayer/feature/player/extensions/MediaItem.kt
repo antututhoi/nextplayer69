@@ -29,6 +29,22 @@ fun MediaItem.withExternalAudio(uris: List<Uri>): MediaItem = buildUpon()
         ).build(),
     ).build()
 
+// 69 mod: queue entries start "light" (name and saved position only); the slower part (subtitle files,
+// extra audio files) is added when the entry is next or playing
+private const val MOD69_LIGHT_KEY = "mod69_light"
+
+val MediaItem.mod69IsLight: Boolean
+    get() = mediaMetadata.extras?.getBoolean(MOD69_LIGHT_KEY) == true
+
+fun MediaItem.mod69WithLight(light: Boolean): MediaItem = buildUpon()
+    .setMediaMetadata(
+        mediaMetadata.buildUpon().setExtras(
+            (mediaMetadata.extras?.let(block = ::Bundle) ?: Bundle()).apply {
+                putBoolean(MOD69_LIGHT_KEY, light)
+            },
+        ).build(),
+    ).build()
+
 private const val MEDIA_METADATA_POSITION_KEY = "media_metadata_position"
 private const val MEDIA_METADATA_AUDIO_TRACK_INDEX_KEY = "audio_track_index"
 private const val MEDIA_METADATA_SUBTITLE_TRACK_INDEX_KEY = "subtitle_track_index"

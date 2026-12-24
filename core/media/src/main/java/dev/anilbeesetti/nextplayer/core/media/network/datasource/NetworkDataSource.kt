@@ -32,7 +32,7 @@ class NetworkDataSource(private val sessions: NetworkSessions) : BaseDataSource(
         try {
             runBlocking {
                 val target = sessions.target(dataSpec.uri)
-                val fileSize = target.client.fileSize(target.filePath)
+                val fileSize = sessions.sizeOf(uri = dataSpec.uri, target = target)
 
                 bytesRemaining = when {
                     dataSpec.length != C.LENGTH_UNSET.toLong() -> dataSpec.length

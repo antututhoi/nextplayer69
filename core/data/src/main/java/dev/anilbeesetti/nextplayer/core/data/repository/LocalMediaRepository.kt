@@ -48,7 +48,7 @@ class LocalMediaRepository(
         }
 
     override fun observeVideos(folderPath: String?): Flow<List<Video>> = combine(
-        mediaService.observeVideos(folderPath = folderPath),
+        mediaService.observeVideosQuick(folderPath = folderPath),
         mediumStateDao.getAll(),
     ) {
             mediaVideos,
@@ -102,6 +102,12 @@ class LocalMediaRepository(
 
     override suspend fun getVideoState(uri: String): VideoState? =
         mediumStateDao.get(uri = uri)?.toVideoState()
+
+    override suspend fun getAllVideoStates(): Map<String, VideoState> =
+        mediumStateDao.getAll().first().associate { it.uriString to it.toVideoState() }
+
+    override fun loadedVideoNames(): Map<String, String> =
+        mediaService.loadedVideos().associate { it.uri.toString() to it.displayName }
 
     override suspend fun getMediaInfo(uri: String): MediaInfo? = withContext(Dispatchers.IO) {
         val video = getVideoByUri(uri = uri) ?: return@withContext null
