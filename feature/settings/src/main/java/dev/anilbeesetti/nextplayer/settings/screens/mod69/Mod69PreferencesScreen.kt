@@ -529,7 +529,8 @@ private fun Mod69PreferencesContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     val fileTypes = dev.anilbeesetti.nextplayer.core.common.mod69.Mod69FileTypes
-                    var extra by remember { mutableStateOf(fileTypes.extra(context).joinToString(" ")) }
+                    val typesContext = LocalContext.current
+                    var extra by remember { mutableStateOf(fileTypes.extra(typesContext).joinToString(" ")) }
                     androidx.compose.material3.OutlinedTextField(
                         value = extra,
                         onValueChange = { extra = it },
@@ -537,7 +538,7 @@ private fun Mod69PreferencesContent(
                         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                         trailingIcon = {
                             androidx.compose.material3.TextButton(
-                                onClick = { fileTypes.setExtra(context, extra) },
+                                onClick = { fileTypes.setExtra(typesContext, extra) },
                             ) { Text("Save") }
                         },
                     )
